@@ -667,8 +667,7 @@ html {
 @media print {
     .navbar,
     .sidebar,
-    .btn,
-    footer {
+    .btn {
         display: none !important;
     }
     
@@ -687,6 +686,34 @@ html {
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer Styles */
+footer {
+    background: #2d3748 !important;
+    color: #ffffff !important;
+}
+
+footer .text-muted {
+    color: #a0aec0 !important;
+}
+
+footer .text-muted:hover {
+    color: #ffffff !important;
+}
+
+footer h6 {
+    color: #ffffff !important;
+}
+
+footer a.text-muted {
+    color: #a0aec0 !important;
+    transition: color 0.3s ease;
+}
+
+footer a.text-muted:hover {
+    color: var(--primary-color) !important;
+    text-decoration: none;
 }
 
 .slide-in-left {
@@ -774,6 +801,92 @@ html {
 .contact-card:hover .contact-icon {
     transform: rotate(10deg) scale(1.1);
     animation: glow 1s infinite;
+}
+
+/* Enhanced Form Styles for Contact Page */
+#contactForm .form-control {
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+#contactForm .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.15);
+    transform: translateY(-2px);
+    background: white;
+}
+
+#contactForm .form-control:hover:not(:focus) {
+    border-color: rgba(102, 126, 234, 0.3);
+    transform: translateY(-1px);
+}
+
+#contactForm .form-control.is-invalid {
+    border-color: var(--danger-color);
+    animation: shake 0.5s ease-in-out;
+}
+
+#contactForm .form-control.is-valid {
+    border-color: var(--success-color);
+}
+
+#contactForm .invalid-feedback {
+    color: var(--danger-color);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    animation: fadeInUp 0.3s ease-out;
+}
+
+#contactForm .valid-feedback {
+    color: var(--success-color);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    animation: fadeInUp 0.3s ease-out;
+}
+
+/* Submit Button Animation */
+#contactForm .btn[type="submit"] {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+#contactForm .btn[type="submit"]:not(:disabled):hover {
+    transform: translateY(-2px) scale(1.02);
+    animation: glow 1s infinite;
+}
+
+#contactForm .btn[type="submit"]:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+    animation: pulse 1.5s infinite;
+}
+
+/* Form validation shake animation */
+@keyframes shake {
+    0%, 20%, 40%, 60%, 80% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+}
+
+/* Success checkmark animation */
+@keyframes checkmark {
+    0% {
+        transform: scale(0) rotate(45deg);
+    }
+    50% {
+        transform: scale(1.2) rotate(45deg);
+    }
+    100% {
+        transform: scale(1) rotate(45deg);
+    }
 }
 
 .contact-details a {

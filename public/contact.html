@@ -288,6 +288,43 @@
     <script src="js/app.js"></script>
     <script src="js/animations.js"></script>
     <script>
+        // Enhanced notification system
+        function showNotification(message, type = 'success') {
+            // Remove any existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notif => notif.remove());
+
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            
+            const icon = type === 'success' ? 'fas fa-check-circle' : 
+                        type === 'error' ? 'fas fa-exclamation-circle' : 
+                        type === 'warning' ? 'fas fa-exclamation-triangle' : 'fas fa-info-circle';
+            
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="${icon}"></i>
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            // Add to page
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => notification.classList.add('show'), 100);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+
         // Contact form validation and submission
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -298,26 +335,152 @@
             if (!form.checkValidity()) {
                 e.stopPropagation();
                 form.classList.add('was-validated');
+                showNotification('Please fill in all required fields correctly.', 'error');
                 return;
             }
             
-            // Simulate form submission
+            // Get form data
+            const formData = {
+                firstName: form.firstName.value,
+                lastName: form.lastName.value,
+                email: form.email.value,
+                role: form.role.value,
+                subject: form.subject.value,
+                message: form.message.value
+            };
+            
+            // Show loading state
             const submitBtn = form.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
             
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending Message...';
             submitBtn.disabled = true;
             
-            // Simulate API call
+            // Simulate API call (you can replace this with actual API call)
             setTimeout(() => {
-                showAlert('Thank you for your message! We will get back to you within 24 hours.', 'success');
+                // Success notification
+                showNotification(`🎉 Thank you ${formData.firstName}! Your message has been sent successfully. We'll get back to you within 24 hours.`, 'success');
+                
+                // Reset form
                 form.reset();
                 form.classList.remove('was-validated');
                 
+                // Reset button
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
+                
+                // Optional: Log form data (for debugging)
+                console.log('Form submitted:', formData);
+                
             }, 2000);
         });
+
+        // Add notification styles
+        const notificationStyles = document.createElement('style');
+        notificationStyles.textContent = `
+            .notification {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                min-width: 350px;
+                max-width: 500px;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                z-index: 10000;
+                transform: translateX(100%);
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                opacity: 0;
+                border-left: 5px solid #48bb78;
+            }
+            
+            .notification.show {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            
+            .notification-success {
+                border-left-color: #48bb78;
+            }
+            
+            .notification-error {
+                border-left-color: #f56565;
+            }
+            
+            .notification-warning {
+                border-left-color: #ed8936;
+            }
+            
+            .notification-info {
+                border-left-color: #4facfe;
+            }
+            
+            .notification-content {
+                display: flex;
+                align-items: center;
+                padding: 16px 20px;
+                gap: 12px;
+            }
+            
+            .notification-content i:first-child {
+                font-size: 20px;
+                flex-shrink: 0;
+            }
+            
+            .notification-success .notification-content i:first-child {
+                color: #48bb78;
+            }
+            
+            .notification-error .notification-content i:first-child {
+                color: #f56565;
+            }
+            
+            .notification-warning .notification-content i:first-child {
+                color: #ed8936;
+            }
+            
+            .notification-info .notification-content i:first-child {
+                color: #4facfe;
+            }
+            
+            .notification-message {
+                flex: 1;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #2d3748;
+                font-weight: 500;
+            }
+            
+            .notification-close {
+                background: none;
+                border: none;
+                cursor: pointer;
+                padding: 4px;
+                border-radius: 50%;
+                color: #a0aec0;
+                transition: all 0.2s ease;
+                flex-shrink: 0;
+            }
+            
+            .notification-close:hover {
+                background: #f7fafc;
+                color: #2d3748;
+            }
+            
+            .notification-close i {
+                font-size: 12px;
+            }
+            
+            @media (max-width: 480px) {
+                .notification {
+                    right: 10px;
+                    left: 10px;
+                    min-width: auto;
+                }
+            }
+        `;
+        document.head.appendChild(notificationStyles);
+    </script>
     </script>
 </body>
 </html>
