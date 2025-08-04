@@ -1,0 +1,2 @@
+{"level":"info","message":"Skipping Firebase initialization (development mode)","service":"appointment-system","timestamp":"2025-08-04 23:10:52"}
+{"level":"info","message":"Server running on port 3000","service":"appointment-system","timestamp":"2025-08-04 23:10:52"}

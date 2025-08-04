@@ -44,8 +44,12 @@ app.use(bodyParser.urlencoded({ extended: true, limit: '10mb' }));
 // Static files
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Initialize Firebase
-initializeFirebase();
+// Initialize Firebase (skip in development if flag is set)
+if (process.env.SKIP_FIREBASE_INIT !== 'true') {
+    initializeFirebase();
+} else {
+    logger.info('Skipping Firebase initialization (development mode)', { service: 'appointment-system' });
+}
 
 // API Routes
 app.use('/api/auth', authRoutes);

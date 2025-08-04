@@ -129,11 +129,22 @@ Open the downloaded file in a text editor. You'll need these 3 values:
 
 ### 6.1 Run the Setup Script
 1. Open Command Prompt (Windows) or Terminal (Mac)
+   - **Windows**: Press `Windows key + R`, type `cmd`, press Enter
+   - **Mac**: Press `Cmd + Space`, type `terminal`, press Enter
+
 2. Navigate to your project folder:
    ```cmd
    cd "c:\Users\shabn\OneDrive\Desktop\ST"
    ```
-3. Run the setup script:
+   **Note**: Replace this path with wherever you saved your project folder
+
+3. Verify you're in the right folder:
+   ```cmd
+   dir
+   ```
+   You should see files like `server.js`, `package.json`, `firebase-setup.js`
+
+4. Run the setup script:
    ```cmd
    node firebase-setup.js
    ```
@@ -252,8 +263,23 @@ service cloud.firestore {
 
 ## 🆘 Common Problems and Solutions
 
-### Problem: "Command not found"
-**Solution:** Install Node.js from nodejs.org first
+### Problem: "Command not found" or "not recognized as internal command"
+**Solution:** 
+1. Make sure Node.js is installed from nodejs.org
+2. Restart Command Prompt after installing Node.js
+3. Try typing `node --version` to test if Node.js is working
+
+### Problem: "The system cannot find the path specified"
+**Solution:** 
+1. Make sure you're using the `cd` command: `cd "your-folder-path"`
+2. Check that your project folder exists at that location
+3. Use `dir` command to see what's in your current folder
+
+### Problem: "firebase-setup.js not found"
+**Solution:**
+1. Make sure you're in the correct project folder
+2. Use `dir` command to see if `firebase-setup.js` exists
+3. If missing, you might be in the wrong folder
 
 ### Problem: "Firebase connection error"
 **Solution:** Double-check your .env file values match exactly what you copied

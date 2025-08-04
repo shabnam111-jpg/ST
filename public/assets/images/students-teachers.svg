@@ -1,0 +1,46 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4f46e5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  
+  <!-- Students and Teachers illustration -->
+  <g fill="white" opacity="0.9">
+    <!-- Teacher figure -->
+    <circle cx="120" cy="80" r="25" fill="#fbbf24"/>
+    <rect x="100" y="100" width="40" height="60" rx="20" fill="#3b82f6"/>
+    
+    <!-- Student figures -->
+    <circle cx="180" cy="90" r="20" fill="#fbbf24"/>
+    <rect x="165" y="105" width="30" height="50" rx="15" fill="#ef4444"/>
+    
+    <circle cx="240" cy="85" r="20" fill="#fbbf24"/>
+    <rect x="225" y="100" width="30" height="50" rx="15" fill="#10b981"/>
+    
+    <circle cx="300" cy="90" r="20" fill="#fbbf24"/>
+    <rect x="285" y="105" width="30" height="50" rx="15" fill="#8b5cf6"/>
+  </g>
+  
+  <!-- Icons -->
+  <g fill="white" opacity="0.7">
+    <!-- Book icon -->
+    <rect x="50" y="200" width="60" height="40" rx="5" stroke="white" stroke-width="2" fill="none"/>
+    <line x1="60" y1="210" x2="90" y2="210" stroke="white" stroke-width="2"/>
+    <line x1="60" y1="220" x2="85" y2="220" stroke="white" stroke-width="2"/>
+    
+    <!-- Calendar icon -->
+    <rect x="150" y="200" width="50" height="40" rx="5" stroke="white" stroke-width="2" fill="none"/>
+    <line x1="160" y1="195" x2="160" y2="205" stroke="white" stroke-width="2"/>
+    <line x1="190" y1="195" x2="190" y2="205" stroke="white" stroke-width="2"/>
+    <line x1="155" y1="215" x2="195" y2="215" stroke="white" stroke-width="1"/>
+    
+    <!-- Message icon -->
+    <rect x="250" y="200" width="50" height="30" rx="15" stroke="white" stroke-width="2" fill="none"/>
+    <path d="M260 215 L275 225 L290 215" stroke="white" stroke-width="2" fill="none"/>
+  </g>
+  
+  <text x="200" y="270" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="16" font-weight="bold">Students and Teachers</text>
+</svg>

@@ -29,7 +29,7 @@
                         <a class="nav-link" href="#about">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
+                        <a class="nav-link" href="contact.html">Contact</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link btn btn-outline-light px-3 ms-2" href="login.html">Login</a>
@@ -64,7 +64,7 @@
                 </div>
                 <div class="col-lg-6">
                     <div class="hero-image text-center">
-                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" 
+                        <img src="assets/images/students-teachers.svg" 
                              alt="Students and Teachers" class="img-fluid rounded-4 shadow-lg">
                     </div>
                 </div>
@@ -240,8 +240,54 @@
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1476&q=80" 
+                    <img src="assets/images/mobile-app.svg" 
                          alt="About Us" class="img-fluid rounded-4 shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h2 class="display-5 fw-bold mb-4">Ready to Get Started?</h2>
+                    <p class="lead mb-4">
+                        Join thousands of students and teachers who are already using our platform 
+                        to streamline their academic appointments.
+                    </p>
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-4">
+                            <div class="contact-info">
+                                <i class="fas fa-envelope fa-2x mb-3"></i>
+                                <h5>Email Support</h5>
+                                <p class="mb-0">support@stappointments.com</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="contact-info">
+                                <i class="fas fa-phone fa-2x mb-3"></i>
+                                <h5>Phone Support</h5>
+                                <p class="mb-0">+1 (234) 567-8900</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="contact-info">
+                                <i class="fas fa-clock fa-2x mb-3"></i>
+                                <h5>Support Hours</h5>
+                                <p class="mb-0">Mon-Fri: 9AM-6PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="register.html" class="btn btn-light btn-lg px-4">
+                            <i class="fas fa-user-plus me-2"></i>Sign Up Now
+                        </a>
+                        <a href="contact.html" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-envelope me-2"></i>Contact Us
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -278,10 +324,10 @@
                 <div class="col-lg-2 col-md-6 mb-4">
                     <h6 class="fw-bold mb-3">Support</h6>
                     <ul class="list-unstyled">
-                        <li><a href="#" class="text-muted">Help Center</a></li>
-                        <li><a href="#" class="text-muted">Documentation</a></li>
-                        <li><a href="contact.html" class="text-muted">Contact Us</a></li>
-                        <li><a href="#" class="text-muted">Report Issue</a></li>
+                        <li><a href="contact.html" class="text-muted">Help Center</a></li>
+                        <li><a href="contact.html" class="text-muted">Contact Support</a></li>
+                        <li><a href="contact.html" class="text-muted">Report Issue</a></li>
+                        <li><a href="#" class="text-muted">System Status</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-4">
@@ -289,15 +335,19 @@
                     <div class="contact-info">
                         <p class="text-muted mb-2">
                             <i class="fas fa-envelope me-2"></i>
-                            support@stappointments.com
+                            <a href="mailto:support@stappointments.com" class="text-muted text-decoration-none">support@stappointments.com</a>
                         </p>
                         <p class="text-muted mb-2">
                             <i class="fas fa-phone me-2"></i>
-                            +1 (555) 123-4567
+                            <a href="tel:+15551234567" class="text-muted text-decoration-none">+1 (555) 123-4567</a>
                         </p>
-                        <p class="text-muted">
+                        <p class="text-muted mb-2">
                             <i class="fas fa-map-marker-alt me-2"></i>
                             123 Education St, Learning City, LC 12345
+                        </p>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-clock me-2"></i>
+                            Mon-Fri: 9AM-6PM
                         </p>
                     </div>
                 </div>
@@ -318,5 +368,6 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/animations.js"></script>
 </body>
 </html>
