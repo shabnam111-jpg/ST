@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Test - Student Teacher System</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 50px;
+            text-align: center;
+        }
+        .test-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        .status {
+            background: rgba(0, 255, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #00ff00;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-box">
+        <h1>🚀 CSS Test Page</h1>
+        <div class="status">
+            <h2>✅ CSS is Loading Correctly!</h2>
+            <p>If you can see this styled page with colors and effects, then CSS is working fine.</p>
+        </div>
+        
+        <p>This is a test page to verify that CSS and styling are working properly.</p>
+        
+        <div>
+            <a href="index.html" class="btn">🏠 Go to Homepage</a>
+            <a href="contact.html" class="btn">📞 Contact Page</a>
+        </div>
+        
+        <hr style="margin: 30px 0; border: 1px solid rgba(255,255,255,0.3);">
+        
+        <h3>Debug Information:</h3>
+        <p><strong>Server Status:</strong> <span id="status">Checking...</span></p>
+        <p><strong>Current URL:</strong> <span id="currentUrl"></span></p>
+        <p><strong>CSS Files:</strong></p>
+        <ul style="text-align: left; max-width: 400px; margin: 0 auto;">
+            <li>✅ Inline CSS (this page): Working</li>
+            <li id="bootstrap-status">⏳ Bootstrap CSS: Checking...</li>
+            <li id="styles-status">⏳ Custom CSS: Checking...</li>
+            <li id="fontawesome-status">⏳ Font Awesome: Checking...</li>
+        </ul>
+    </div>
+
+    <script>
+        // Display current URL
+        document.getElementById('currentUrl').textContent = window.location.href;
+        
+        // Check server status
+        fetch('/api/health')
+            .then(response => {
+                if (response.ok) {
+                    document.getElementById('status').textContent = '✅ Server Running';
+                    document.getElementById('status').style.color = '#00ff00';
+                } else {
+                    document.getElementById('status').textContent = '⚠️ Server Issues';
+                    document.getElementById('status').style.color = '#ffaa00';
+                }
+            })
+            .catch(error => {
+                document.getElementById('status').textContent = '❌ Server Not Running';
+                document.getElementById('status').style.color = '#ff0000';
+            });
+
+        // Check CSS files
+        function checkCSSFile(url, elementId, name) {
+            fetch(url)
+                .then(response => {
+                    const element = document.getElementById(elementId);
+                    if (response.ok) {
+                        element.innerHTML = `✅ ${name}: Available`;
+                        element.style.color = '#00ff00';
+                    } else {
+                        element.innerHTML = `❌ ${name}: Not Found (${response.status})`;
+                        element.style.color = '#ff0000';
+                    }
+                })
+                .catch(error => {
+                    const element = document.getElementById(elementId);
+                    element.innerHTML = `❌ ${name}: Error loading`;
+                    element.style.color = '#ff0000';
+                });
+        }
+
+        // Check all CSS files
+        checkCSSFile('css/bootstrap.min.css', 'bootstrap-status', 'Bootstrap CSS');
+        checkCSSFile('css/styles.css', 'styles-status', 'Custom CSS');
+        checkCSSFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css', 'fontawesome-status', 'Font Awesome');
+
+        // Show a welcome message
+        setTimeout(() => {
+            alert('CSS Test Page Loaded!\n\nIf you can see styled colors and buttons, CSS is working.\nIf the main site looks gray/unstyled, there might be a different issue.');
+        }, 1000);
+    </script>
+</body>
+</html>

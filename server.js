@@ -18,14 +18,40 @@ const studentRoutes = require('./src/routes/studentRoutes');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Security middleware
-app.use(helmet());
+// Security middleware with relaxed CSP for development
+if (process.env.NODE_ENV === 'production') {
+  // Strict CSP for production
+  app.use(helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "https://cdn.jsdelivr.net", "https://cdnjs.cloudflare.com"],
+        styleSrc: ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net", "https://fonts.googleapis.com"],
+        fontSrc: ["'self'", "https://fonts.gstatic.com"],
+        imgSrc: ["'self'", "data:", "https:"],
+        connectSrc: ["'self'", "https:"],
+        objectSrc: ["'none'"],
+      },
+    },
+  }));
+} else {
+  // Relaxed CSP for development
+  app.use(helmet({
+    contentSecurityPolicy: false, // Disable CSP completely in development
+    crossOriginEmbedderPolicy: false,
+    crossOriginResourcePolicy: false,
+  }));
+}
 
-// Rate limiting
+// Rate limiting (development friendly)
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per windowMs
+  max: 1000, // increased limit for development testing
   message: 'Too many requests from this IP, please try again later.',
+  skip: (req) => {
+    // Skip rate limiting for localhost during development
+    return req.ip === '127.0.0.1' || req.ip === '::1' || req.ip === '::ffff:127.0.0.1';
+  }
 });
 app.use(limiter);
 
@@ -85,6 +111,16 @@ app.use('*', (req, res) => {
     success: false,
     message: 'Route not found'
   });
+});
+
+// Health check endpoint
+app.get('/api/health', (req, res) => {
+    res.json({ 
+        status: 'OK', 
+        timestamp: new Date().toISOString(),
+        server: 'Student-Teacher Appointment System',
+        port: PORT 
+    });
 });
 
 // Start server
