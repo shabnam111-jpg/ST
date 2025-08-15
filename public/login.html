@@ -4,23 +4,107 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Student Teacher Appointment System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .demo-btn {
+            height: 70px;
+            border: 2px solid;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .demo-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .demo-btn:hover::before {
+            left: 100%;
+        }
+        
+        .demo-btn div {
+            line-height: 1.2;
+        }
+        
+        .demo-btn strong {
+            font-size: 0.8rem;
+        }
+        
+        .demo-btn small {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+        
+        .demo-btn.btn-outline-info:hover {
+            background-color: #0dcaf0;
+            border-color: #0dcaf0;
+        }
+        
+        .demo-btn.btn-outline-success:hover {
+            background-color: #198754;
+            border-color: #198754;
+        }
+        
+        /* Add padding for fixed navbar */
+        body {
+            padding-top: 80px;
+        }
+        
+        /* Ensure navbar items are visible */
+        .navbar-nav .nav-link {
+            color: #2d3748 !important;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: #2563eb !important;
+            transform: translateY(-1px);
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+    </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
                 <i class="fas fa-graduation-cap me-2"></i>
                 ST Appointments
             </a>
-            <div class="navbar-nav ms-auto">
-                <a class="nav-link" href="index.html">
-                    <i class="fas fa-home me-1"></i>Home
-                </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link fw-semibold text-dark" href="index.html">
+                        <i class="fas fa-home me-1"></i>Home
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
@@ -100,18 +184,34 @@
 
                         <!-- Demo Accounts -->
                         <div class="mt-4">
-                            <h6 class="text-muted text-center mb-3">Demo Accounts (For Testing)</h6>
+                            <h6 class="text-muted text-center mb-3">
+                                <i class="fas fa-flask me-2"></i>Demo Accounts (For Testing)
+                            </h6>
                             <div class="row g-2">
                                 <div class="col-6">
-                                    <button type="button" class="btn btn-outline-info btn-sm w-100" onclick="fillDemoCredentials('student')">
-                                        <i class="fas fa-user-graduate me-1"></i>Student Demo
+                                    <button type="button" class="btn btn-outline-info btn-sm w-100 demo-btn" onclick="fillDemoCredentials('student')">
+                                        <i class="fas fa-user-graduate me-1"></i>
+                                        <div>
+                                            <strong>STUDENT DEMO</strong>
+                                            <br><small>Click to auto-login</small>
+                                        </div>
                                     </button>
                                 </div>
                                 <div class="col-6">
-                                    <button type="button" class="btn btn-outline-success btn-sm w-100" onclick="fillDemoCredentials('teacher')">
-                                        <i class="fas fa-chalkboard-teacher me-1"></i>Teacher Demo
+                                    <button type="button" class="btn btn-outline-success btn-sm w-100 demo-btn" onclick="fillDemoCredentials('teacher')">
+                                        <i class="fas fa-chalkboard-teacher me-1"></i>
+                                        <div>
+                                            <strong>TEACHER DEMO</strong>
+                                            <br><small>Click to auto-login</small>
+                                        </div>
                                     </button>
                                 </div>
+                            </div>
+                            <div class="text-center mt-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    No registration required for demo accounts
+                                </small>
                             </div>
                         </div>
                     </div>
@@ -151,6 +251,7 @@
 
     <!-- Scripts -->
     <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth-compat.js"></script>
     <script src="js/config.js"></script>
@@ -191,6 +292,37 @@
             
             // Show info alert
             showAlert('info', `Demo ${role} credentials filled. Click "Sign In" to continue.`);
+            
+            // Automatically submit the form after a short delay
+            setTimeout(() => {
+                // Simulate successful login for demo
+                simulateDemoLogin(role);
+            }, 1500);
+        }
+
+        // Simulate demo login
+        function simulateDemoLogin(role) {
+            // Store demo user data
+            const demoUser = {
+                id: role === 'student' ? 'demo_student_001' : 'demo_teacher_001',
+                name: role === 'student' ? 'Student Demo' : 'Teacher Demo',
+                email: role === 'student' ? 'student@demo.com' : 'teacher@demo.com',
+                role: role
+            };
+            
+            localStorage.setItem('token', 'demo_token_' + Date.now());
+            localStorage.setItem('user', JSON.stringify(demoUser));
+            
+            showAlert('success', `Demo ${role} login successful! Redirecting...`);
+            
+            // Redirect to appropriate dashboard
+            setTimeout(() => {
+                if (role === 'student') {
+                    window.location.href = 'student/dashboard-real.html';
+                } else if (role === 'teacher') {
+                    window.location.href = 'teacher/dashboard-real.html';
+                }
+            }, 1500);
         }
 
         // Form validation
@@ -271,6 +403,16 @@
                     password: formData.get('password')
                 };
 
+                // Check if this is a demo account
+                if (loginData.email === 'student@demo.com' && loginData.password === 'student123') {
+                    simulateDemoLogin('student');
+                    return;
+                } else if (loginData.email === 'teacher@demo.com' && loginData.password === 'teacher123') {
+                    simulateDemoLogin('teacher');
+                    return;
+                }
+
+                // For real accounts, try to connect to server
                 const response = await fetch('/api/auth/login', {
                     method: 'POST',
                     headers: {
@@ -296,10 +438,10 @@
                                 window.location.href = 'admin/dashboard.html';
                                 break;
                             case 'teacher':
-                                window.location.href = 'teacher/dashboard.html';
+                                window.location.href = 'teacher/dashboard-real.html';
                                 break;
                             case 'student':
-                                window.location.href = 'student/dashboard.html';
+                                window.location.href = 'student/dashboard-real.html';
                                 break;
                             default:
                                 window.location.href = 'dashboard.html';
@@ -310,7 +452,8 @@
                 }
             } catch (error) {
                 console.error('Login error:', error);
-                showAlert('error', 'Network error. Please check your connection and try again.');
+                // If server is not running, show demo account suggestion
+                showAlert('warning', 'Server not available. Try using demo accounts for testing.');
             } finally {
                 // Reset button state
                 loginText.classList.remove('d-none');
@@ -355,10 +498,10 @@
                         window.location.href = 'admin/dashboard.html';
                         break;
                     case 'teacher':
-                        window.location.href = 'teacher/dashboard.html';
+                        window.location.href = 'teacher/dashboard-real.html';
                         break;
                     case 'student':
-                        window.location.href = 'student/dashboard.html';
+                        window.location.href = 'student/dashboard-real.html';
                         break;
                 }
             }

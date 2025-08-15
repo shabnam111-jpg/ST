@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - ST Appointments</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            min-height: 100vh;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            height: fit-content;
+        }
+        
+        .sidebar .nav-link {
+            color: #64748b;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .sidebar .nav-link:hover {
+            background: rgba(5, 150, 105, 0.1);
+            color: #059669;
+            transform: translateX(5px);
+        }
+        
+        .sidebar .nav-link.active {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+        }
+        
+        .sidebar .nav-link i {
+            width: 20px;
+            margin-right: 12px;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .appointment-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .appointment-status.pending {
+            background: #fef3c7;
+            color: #d97706;
+            border: 1px solid #f59e0b;
+        }
+        
+        .appointment-status.approved {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+        
+        .appointment-status.completed {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #3b82f6;
+        }
+        
+        .appointment-status.cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+        
+        .student-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .student-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        
+        .user-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+        }
+        
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .error-message {
+            display: none;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        
+        .table th {
+            border-bottom: 2px solid #e5e7eb;
+            font-weight: 600;
+            color: #374151;
+            padding: 12px 8px;
+        }
+        
+        .table td {
+            padding: 12px 8px;
+            vertical-align: middle;
+        }
+        
+        .notification-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            padding: 1rem;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification-toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">
+                <i class="fas fa-graduation-cap me-2 text-success"></i>
+                ST Appointments
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-chalkboard-teacher me-1"></i>
+                            <span id="userName">Loading...</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="showSection('profile')">
+                                <i class="fas fa-user me-2"></i>Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt me-2"></i>Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="h2 mb-2">
+                        <i class="fas fa-chalkboard-teacher me-2"></i>
+                        Teacher Dashboard
+                    </h1>
+                    <p class="mb-0 opacity-75">Manage your appointments and help students succeed.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <button class="btn btn-light" onclick="loadDashboardData()">
+                        <i class="fas fa-refresh me-2"></i>Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 mb-4">
+                <div class="sidebar">
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#" onclick="showSection('dashboard')">
+                            <i class="fas fa-home"></i>
+                            Dashboard
+                        </a>
+                        <a class="nav-link" href="#" onclick="showSection('appointments')">
+                            <i class="fas fa-calendar-check"></i>
+                            Appointment Requests
+                        </a>
+                        <a class="nav-link" href="#" onclick="showSection('schedule')">
+                            <i class="fas fa-calendar-alt"></i>
+                            My Schedule
+                        </a>
+                        <a class="nav-link" href="#" onclick="showSection('students')">
+                            <i class="fas fa-user-graduate"></i>
+                            My Students
+                        </a>
+                        <a class="nav-link" href="#" onclick="showSection('profile')">
+                            <i class="fas fa-user-cog"></i>
+                            Profile
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="col-lg-9">
+                <!-- Dashboard Overview -->
+                <div id="dashboard-section" class="dashboard-section">
+                    <!-- Loading State -->
+                    <div id="dashboardLoading" class="loading-spinner">
+                        <div class="spinner-border text-success" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Loading dashboard...</p>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="dashboardError" class="error-message">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <span>Failed to load dashboard data. Please try again.</span>
+                        <button class="btn btn-sm btn-outline-danger ms-2" onclick="loadDashboardData()">Retry</button>
+                    </div>
+
+                    <!-- Dashboard Content -->
+                    <div id="dashboardContent" style="display: none;">
+                        <!-- Quick Stats -->
+                        <div class="row mb-4">
+                            <div class="col-md-3 mb-3">
+                                <div class="stat-card text-center">
+                                    <h3 class="text-success" id="totalAppointments">0</h3>
+                                    <p class="text-muted mb-0">Total Appointments</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="stat-card text-center">
+                                    <h3 class="text-warning" id="pendingRequests">0</h3>
+                                    <p class="text-muted mb-0">Pending Requests</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="stat-card text-center">
+                                    <h3 class="text-info" id="upcomingAppointments">0</h3>
+                                    <p class="text-muted mb-0">Upcoming</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="stat-card text-center">
+                                    <h3 class="text-primary" id="totalStudents">0</h3>
+                                    <p class="text-muted mb-0">My Students</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pending Requests -->
+                        <div class="dashboard-card">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-clock me-2"></i>
+                                    Pending Requests
+                                </h5>
+                                <span class="badge bg-warning" id="pendingBadge">0</span>
+                            </div>
+                            
+                            <div id="pendingRequestsContainer">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Student</th>
+                                                <th>Subject</th>
+                                                <th>Date & Time</th>
+                                                <th>Purpose</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="pendingRequestsTable">
+                                            <!-- Dynamic content will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div id="noPendingRequests" class="text-center py-4" style="display: none;">
+                                    <i class="fas fa-check-circle text-success" style="font-size: 3rem;"></i>
+                                    <h5 class="mt-3 text-muted">All caught up!</h5>
+                                    <p class="text-muted">No pending appointment requests at the moment.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Today's Schedule -->
+                        <div class="dashboard-card">
+                            <h5 class="mb-3">
+                                <i class="fas fa-calendar-day me-2"></i>
+                                Today's Schedule
+                            </h5>
+                            <div id="todayScheduleContainer">
+                                <!-- Dynamic content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointments Section -->
+                <div id="appointments-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">
+                                <i class="fas fa-calendar-check me-2"></i>
+                                All Appointment Requests
+                            </h5>
+                            <select class="form-select form-select-sm" id="appointmentFilter" onchange="loadAppointments()" style="width: auto;">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="approved">Approved</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        
+                        <div id="appointmentsContainer">
+                            <div id="appointmentsLoading" class="loading-spinner">
+                                <div class="spinner-border text-success" role="status"></div>
+                                <p class="mt-2 text-muted">Loading appointments...</p>
+                            </div>
+                            
+                            <div id="appointmentsList">
+                                <!-- Dynamic content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Section -->
+                <div id="schedule-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-calendar-alt me-2"></i>
+                            My Schedule
+                        </h5>
+                        <div class="text-center py-5">
+                            <i class="fas fa-calendar text-muted" style="font-size: 3rem;"></i>
+                            <h5 class="mt-3 text-muted">Schedule view coming soon!</h5>
+                            <p class="text-muted">Calendar integration will be available in the next update.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Section -->
+                <div id="students-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-user-graduate me-2"></i>
+                            My Students
+                        </h5>
+                        <div id="studentsContainer">
+                            <div id="studentsLoading" class="loading-spinner">
+                                <div class="spinner-border text-success" role="status"></div>
+                                <p class="mt-2 text-muted">Loading students...</p>
+                            </div>
+                            
+                            <div id="studentsList" class="row">
+                                <!-- Dynamic content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Section -->
+                <div id="profile-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-user-cog me-2"></i>
+                            Profile Settings
+                        </h5>
+                        
+                        <form id="profileForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="phone">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Department</label>
+                                    <input type="text" class="form-control" id="department">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Office Location</label>
+                                    <input type="text" class="form-control" id="office">
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Subjects (comma-separated)</label>
+                                    <input type="text" class="form-control" id="subjects" placeholder="e.g., Mathematics, Algebra, Calculus">
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Bio</label>
+                                    <textarea class="form-control" id="bio" rows="3" placeholder="Tell students about yourself..."></textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global variables
+        let currentUser = null;
+        let authToken = null;
+        let appointments = [];
+        let students = [];
+
+        // API Base URL - automatically detect the correct server
+        const API_BASE = `${window.location.protocol}//${window.location.hostname}:3004/api`;
+
+        // Initialize the dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthentication();
+        });
+
+        // Check if user is authenticated
+        function checkAuthentication() {
+            authToken = localStorage.getItem('token');
+            const userData = localStorage.getItem('user');
+
+            console.log('Checking authentication...');
+            console.log('Token found:', !!authToken);
+            console.log('User data found:', !!userData);
+            console.log('Token value:', authToken);
+
+            if (!authToken || !userData) {
+                console.log('No token or user data, redirecting to login');
+                // Clear any corrupted data
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = '../login.html';
+                return;
+            }
+
+            // Validate token format
+            try {
+                const tokenParts = authToken.split('.');
+                if (tokenParts.length !== 1) {
+                    // This is expecting a base64 token, not JWT format
+                    const decoded = JSON.parse(atob(authToken));
+                    console.log('Token decoded successfully:', decoded);
+                    
+                    // Check if token is expired
+                    if (Date.now() > decoded.exp) {
+                        console.log('Token expired, redirecting to login');
+                        localStorage.removeItem('token');
+                        localStorage.removeItem('user');
+                        window.location.href = '../login.html';
+                        return;
+                    }
+                } else {
+                    console.log('Token appears to be in correct base64 format');
+                }
+            } catch (tokenError) {
+                console.error('Token validation error:', tokenError);
+                console.log('Clearing corrupted token');
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = '../login.html';
+                return;
+            }
+
+            try {
+                currentUser = JSON.parse(userData);
+                if (currentUser.role !== 'teacher') {
+                    showNotification('Access denied. Teachers only.', 'error');
+                    setTimeout(() => {
+                        window.location.href = '../login.html';
+                    }, 2000);
+                    return;
+                }
+
+                // Update UI with user info
+                console.log('Teacher Dashboard - Current User Data:', currentUser);
+                                const displayName =
+                                    currentUser.firstName && currentUser.lastName
+                                        ? `${currentUser.firstName} ${currentUser.lastName}`
+                                        : currentUser.firstName || currentUser.lastName || currentUser.email || 'Teacher';
+                console.log('Display Name:', displayName);
+                document.getElementById('userName').textContent = displayName;
+                
+                // Load dashboard data
+                loadDashboardData();
+                
+            } catch (error) {
+                console.error('Error parsing user data:', error);
+                logout();
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            showLoading('dashboard');
+            
+            try {
+                // Load appointments
+                await loadAppointments();
+                updateDashboardStats();
+                hideLoading('dashboard');
+                
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                showError('dashboard', 'Failed to load dashboard data');
+            }
+        }
+
+        // Load appointments
+        async function loadAppointments() {
+            console.log('Loading appointments...');
+            console.log('API_BASE:', API_BASE);
+            console.log('authToken:', authToken);
+            
+            try {
+                const response = await fetch(`${API_BASE}/appointments`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                console.log('Appointments response status:', response.status);
+                console.log('Appointments response ok:', response.ok);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Appointments data received:', data);
+                    appointments = data.appointments || [];
+                    console.log('Processed appointments:', appointments);
+                    updateAppointmentsUI();
+                } else {
+                    const errorData = await response.json();
+                    console.error('Failed to load appointments:', errorData);
+                    throw new Error(errorData.message || 'Failed to load appointments');
+                }
+            } catch (error) {
+                console.error('Error loading appointments:', error);
+                // Use demo data if server is not available
+                appointments = getDemoAppointments();
+                console.log('Using demo appointments:', appointments);
+                updateAppointmentsUI();
+            }
+        }
+
+        // Update dashboard statistics
+        function updateDashboardStats() {
+            const totalCount = appointments.length;
+            const pendingCount = appointments.filter(apt => apt.status === 'pending').length;
+            const upcomingCount = appointments.filter(apt => apt.status === 'approved').length;
+            const uniqueStudents = [...new Set(appointments.map(apt => apt.student))].length;
+
+            document.getElementById('totalAppointments').textContent = totalCount;
+            document.getElementById('pendingRequests').textContent = pendingCount;
+            document.getElementById('upcomingAppointments').textContent = upcomingCount;
+            document.getElementById('totalStudents').textContent = uniqueStudents;
+            document.getElementById('pendingBadge').textContent = pendingCount;
+        }
+
+        // Update appointments UI
+        function updateAppointmentsUI() {
+            const pendingTableBody = document.getElementById('pendingRequestsTable');
+            const noPendingRequests = document.getElementById('noPendingRequests');
+            const appointmentsList = document.getElementById('appointmentsList');
+
+            // Filter pending appointments
+            const pendingAppointments = appointments.filter(apt => apt.status === 'pending');
+
+            // Update pending requests table
+            if (pendingAppointments.length === 0) {
+                if (pendingTableBody) pendingTableBody.innerHTML = '';
+                if (noPendingRequests) noPendingRequests.style.display = 'block';
+            } else {
+                if (noPendingRequests) noPendingRequests.style.display = 'none';
+                if (pendingTableBody) {
+                    pendingTableBody.innerHTML = pendingAppointments.map(apt => `
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="user-icon me-2">
+                                        <i class="fas fa-user-graduate"></i>
+                                    </div>
+                                    <span>${getStudentName(apt.student)}</span>
+                                </div>
+                            </td>
+                            <td>${apt.subject}</td>
+                            <td>${formatDateTime(apt.date, apt.startTime)}</td>
+                            <td><small>${apt.purpose}</small></td>
+                            <td>
+                                <button class="btn btn-sm btn-success me-1" onclick="approveAppointment('${apt._id}')">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="rejectAppointment('${apt._id}')">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            }
+
+            // Update full appointments list
+            if (appointmentsList) {
+                const filterValue = document.getElementById('appointmentFilter')?.value || '';
+                const filteredAppointments = filterValue ? 
+                    appointments.filter(apt => apt.status === filterValue) : appointments;
+
+                if (filteredAppointments.length === 0) {
+                    appointmentsList.innerHTML = '<div class="text-center py-5"><p class="text-muted">No appointments found.</p></div>';
+                } else {
+                    appointmentsList.innerHTML = filteredAppointments.map(apt => `
+                        <div class="student-card mb-3">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-icon me-3">
+                                            <i class="fas fa-user-graduate"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">${getStudentName(apt.student)}</h6>
+                                            <small class="text-muted">${apt.subject}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar me-1"></i>${formatDate(apt.date)}<br>
+                                        <i class="fas fa-clock me-1"></i>${apt.startTime} - ${apt.endTime}
+                                    </small>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="appointment-status ${apt.status}">${apt.status}</span>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    ${apt.status === 'pending' ? `
+                                        <button class="btn btn-sm btn-success me-1" onclick="approveAppointment('${apt._id}')">
+                                            <i class="fas fa-check"></i> Approve
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="rejectAppointment('${apt._id}')">
+                                            <i class="fas fa-times"></i> Reject
+                                        </button>
+                                    ` : `
+                                        <button class="btn btn-sm btn-outline-primary" onclick="viewAppointment('${apt._id}')">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                    `}
+                                </div>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-12">
+                                    <small class="text-muted">
+                                        <strong>Purpose:</strong> ${apt.purpose}
+                                        ${apt.notes ? `<br><strong>Notes:</strong> ${apt.notes}` : ''}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        // Approve appointment
+        async function approveAppointment(appointmentId) {
+            console.log('Approve appointment called with ID:', appointmentId);
+            console.log('API_BASE:', API_BASE);
+            console.log('authToken:', authToken);
+            
+            try {
+                const url = `${API_BASE}/appointments/${appointmentId}`;
+                console.log('Making PUT request to:', url);
+                
+                const response = await fetch(url, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status: 'approved' })
+                });
+
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+                
+                const responseData = await response.json();
+                console.log('Response data:', responseData);
+
+                if (response.ok) {
+                    showNotification('Appointment approved successfully!', 'success');
+                    await loadAppointments();
+                    updateDashboardStats();
+                } else {
+                    throw new Error(responseData.message || 'Failed to approve appointment');
+                }
+            } catch (error) {
+                console.error('Error approving appointment:', error);
+                showNotification('Failed to approve appointment: ' + error.message, 'error');
+            }
+        }
+
+        // Reject appointment
+        async function rejectAppointment(appointmentId) {
+            if (!confirm('Are you sure you want to reject this appointment?')) {
+                return;
+            }
+
+            console.log('Reject appointment called with ID:', appointmentId);
+            console.log('API_BASE:', API_BASE);
+            console.log('authToken:', authToken);
+
+            try {
+                const url = `${API_BASE}/appointments/${appointmentId}`;
+                console.log('Making PUT request to:', url);
+                
+                const response = await fetch(url, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status: 'cancelled' })
+                });
+
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+                
+                const responseData = await response.json();
+                console.log('Response data:', responseData);
+
+                if (response.ok) {
+                    showNotification('Appointment rejected', 'warning');
+                    await loadAppointments();
+                    updateDashboardStats();
+                } else {
+                    throw new Error(responseData.message || 'Failed to reject appointment');
+                }
+            } catch (error) {
+                console.error('Error rejecting appointment:', error);
+                showNotification('Failed to reject appointment: ' + error.message, 'error');
+            }
+        }
+
+        // Show/hide sections
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.add('d-none');
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(sectionName + '-section');
+            if (targetSection) {
+                targetSection.classList.remove('d-none');
+            }
+
+            // Update active nav link
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find and activate the correct nav link
+            const activeLink = document.querySelector(`.sidebar .nav-link[onclick="showSection('${sectionName}')"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // Load section-specific data
+            if (sectionName === 'appointments') {
+                showLoading('appointments');
+                loadAppointments().then(() => hideLoading('appointments'));
+            } else if (sectionName === 'students') {
+                showLoading('students');
+                loadStudents().then(() => hideLoading('students'));
+            } else if (sectionName === 'profile') {
+                loadProfile();
+            }
+        }
+
+        // Load profile data
+        function loadProfile() {
+            if (currentUser) {
+                document.getElementById('firstName').value = currentUser.firstName || '';
+                document.getElementById('lastName').value = currentUser.lastName || '';
+                document.getElementById('email').value = currentUser.email || '';
+                document.getElementById('phone').value = currentUser.phone || '';
+                document.getElementById('department').value = currentUser.department || '';
+                document.getElementById('office').value = currentUser.office || '';
+                document.getElementById('subjects').value = currentUser.subjects ? currentUser.subjects.join(', ') : '';
+                document.getElementById('bio').value = currentUser.bio || '';
+            }
+        }
+
+        // Load students (placeholder)
+        async function loadStudents() {
+            const studentsContainer = document.getElementById('studentsList');
+            if (studentsContainer) {
+                studentsContainer.innerHTML = '<div class="col-12 text-center py-5"><p class="text-muted">Students list will show students who have booked appointments with you.</p></div>';
+            }
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '../login.html';
+        }
+
+        // Utility functions
+        function showLoading(section) {
+            const loading = document.getElementById(section + 'Loading');
+            if (loading) loading.style.display = 'block';
+            
+            const content = document.getElementById(section + 'Content');
+            if (content) content.style.display = 'none';
+        }
+
+        function hideLoading(section) {
+            const loading = document.getElementById(section + 'Loading');
+            if (loading) loading.style.display = 'none';
+            
+            const content = document.getElementById(section + 'Content');
+            if (content) content.style.display = 'block';
+        }
+
+        function showError(section, message) {
+            const error = document.getElementById(section + 'Error');
+            if (error) {
+                error.style.display = 'block';
+                error.querySelector('span').textContent = message;
+            }
+            hideLoading(section);
+        }
+
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = 'notification-toast show';
+            
+            const bgColor = {
+                'success': '#d1fae5',
+                'error': '#fee2e2', 
+                'warning': '#fef3c7',
+                'info': '#dbeafe'
+            }[type] || '#dbeafe';
+            
+            const textColor = {
+                'success': '#065f46',
+                'error': '#991b1b',
+                'warning': '#d97706', 
+                'info': '#1e40af'
+            }[type] || '#1e40af';
+            
+            notification.style.backgroundColor = bgColor;
+            notification.style.color = textColor;
+            
+            notification.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle'} me-2"></i>
+                    <span>${message}</span>
+                    <button type="button" class="btn-close ms-auto" onclick="this.parentElement.parentElement.remove()"></button>
+                </div>
+            `;
+            
+            container.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.classList.remove('show');
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        function getStudentName(studentId) {
+            // In a real app, this would fetch from a students database
+            return 'Student Name'; // Placeholder
+        }
+
+        function formatDateTime(date, time) {
+            const dateObj = new Date(date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric',
+                year: 'numeric'
+            });
+            
+            const timeObj = new Date(`2000-01-01T${time}`);
+            const formattedTime = timeObj.toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+            
+            return `${formattedDate} - ${formattedTime}`;
+        }
+
+        function formatDate(date) {
+            const dateObj = new Date(date);
+            return dateObj.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric',
+                year: 'numeric'
+            });
+        }
+
+        // Demo data function (fallback when server is not available)
+        function getDemoAppointments() {
+            return [
+                {
+                    _id: 'demo1',
+                    student: 'demo_student_001',
+                    teacher: currentUser._id,
+                    subject: 'Mathematics',
+                    date: '2025-08-15',
+                    startTime: '14:00',
+                    endTime: '15:00',
+                    status: 'pending',
+                    purpose: 'Help with calculus problems',
+                    notes: 'Bring textbook'
+                },
+                {
+                    _id: 'demo2', 
+                    student: 'demo_student_002',
+                    teacher: currentUser._id,
+                    subject: 'Algebra',
+                    date: '2025-08-18',
+                    startTime: '10:00',
+                    endTime: '11:00',
+                    status: 'approved',
+                    purpose: 'Review for upcoming test'
+                }
+            ];
+        }
+
+        // Make functions globally available
+        window.showSection = showSection;
+        window.logout = logout;
+        window.loadDashboardData = loadDashboardData;
+        window.approveAppointment = approveAppointment;
+        window.rejectAppointment = rejectAppointment;
+        window.loadAppointments = loadAppointments;
+    </script>
+</body>
+</html>

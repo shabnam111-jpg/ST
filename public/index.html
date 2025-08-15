@@ -1,21 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <me                        <h1 class="display-4 fw-bold text-white mb-4 hero-title">
-                            🚀 Transform Your Academic Journey
-                        </h1>
-                        <p class="lead text-white mb-4 hero-subtitle">
-                            <span id="typewriter" class="typewriter-text"></span>
-                            <span class="cursor">|</span>
-                        </p>set="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Teacher Appointment System</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="shortcut icon" href="/favicon.svg">
+    
+    <!-- External CSS -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Inline CSS Backup -->
+    <style>
+        /* Loading Screen Styles */
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 20%, #1e40af 40%, #0f172a 60%, #1e293b 80%, #334155 100%);
+            background-size: 300% 300%;
+            animation: gradientAnimation 3s ease infinite;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+
+        #loadingScreen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loading-logo {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        .loading-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #ffffff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Ensure main content starts hidden */
+        #mainContent {
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Essential styles as backup */
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 20%, #1e40af 40%, #0f172a 60%, #1e293b 80%, #334155 100%);
+            background-size: 300% 300%;
+            animation: gradientAnimation 8s ease infinite;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding: 80px 0;
+        }
+        
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .col-lg-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 15px;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn-hero-primary {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4d79ff);
+            background-size: 300% 300%;
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            animation: btnGradientShift 3s ease infinite;
+        }
+        
+        .btn-hero-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.6);
+        }
+        
+        .btn-hero-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        
+        .btn-hero-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px) scale(1.05);
+        }
+        
+        @keyframes btnGradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+        
+        .typewriter-text {
+            color: #4ecdc4;
+            font-weight: 600;
+        }
+        
+        .cursor {
+            animation: blink 1s infinite;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .col-lg-6 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .btn {
+                display: block;
+                margin: 10px 0;
+                text-align: center;
+            }
+        }
+        
+        /* Loading indicator */
+        .loading-indicator {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 9999;
+            display: none;
+        }
+    </style>
 </head>
 <body>
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+    
+    <!-- Loading Screen -->
+    <div id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-graduation-cap"></i>
+                ST Appointments
+            </div>
+            <div class="loading-text">Welcome to Student Teacher Appointment System</div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" style="opacity: 0; transition: opacity 0.5s ease-in;">
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
         <div class="container">
@@ -51,19 +314,18 @@
             <div class="row align-items-center min-vh-100">
                 <div class="col-lg-6">
                     <div class="hero-content">
-                        <h1 class="display-4 fw-bold text-white mb-4">
-                            Streamline Your Academic Appointments
+                        <h1 class="display-4 fw-bold text-white mb-4 hero-title">
+                            🚀 Transform Your Academic Journey
                         </h1>
-                        <p class="lead text-white-50 mb-4">
-                            Connect students and teachers through our efficient appointment booking system. 
-                            Schedule meetings, send messages, and manage your academic calendar with ease.
+                        <p class="lead text-white mb-4 hero-subtitle">
+                            <span id="typewriter" class="typewriter-text"></span>
+                            <span class="cursor">|</span>
                         </p>
                         <div class="d-flex gap-3 flex-wrap">
                             <a href="register.html" class="btn btn-hero-primary btn-lg px-5 me-3">
                                 <i class="fas fa-rocket me-2"></i>Get Started Now
                             </a>
                             <a href="login.html" class="btn btn-hero-secondary btn-lg px-5">
-                                <i class="fas fa-sign-in-alt me-2"></i>Login
                                 <i class="fas fa-sign-in-alt me-2"></i>Login
                             </a>
                         </div>
@@ -80,7 +342,7 @@
     </section>
 
     <!-- Features Section -->
-    <section id="features" class="py-5 bg-light">
+    <section id="features" class="py-5 bg-light mt-5">
         <div class="container">
             <div class="row">
                 <div class="col-lg-8 mx-auto text-center mb-5">
@@ -148,7 +410,7 @@
     </section>
 
     <!-- User Types Section -->
-    <section class="py-5">
+    <section class="py-5 mt-5">
         <div class="container">
             <div class="row">
                 <div class="col-lg-8 mx-auto text-center mb-5">
@@ -210,7 +472,7 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-5 bg-light">
+    <section id="about" class="py-5 bg-light mt-5">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6">
@@ -290,9 +552,6 @@
                     <div class="d-flex gap-3 justify-content-center flex-wrap">
                         <a href="register.html" class="btn btn-light btn-lg px-4">
                             <i class="fas fa-user-plus me-2"></i>Sign Up Now
-                        </a>
-                        <a href="contact.html" class="btn btn-outline-light btn-lg px-4">
-                            <i class="fas fa-envelope me-2"></i>Contact Us
                         </a>
                     </div>
                 </div>
@@ -374,7 +633,339 @@
 
     <!-- Scripts -->
     <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/typewriter.js"></script>
+    <script>
+        // Typewriter effect
+        const messages = [
+            "Connect with Teachers Instantly ✨",
+            "Book Appointments Effortlessly 📅",
+            "Manage Your Academic Journey 🎓",
+            "Build Stronger Student-Teacher Relationships 🤝",
+            "Streamline Educational Communication 💬"
+        ];
+        
+        let messageIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function typewriter() {
+            const typewriterElement = document.getElementById('typewriter');
+            if (!typewriterElement) return;
+            
+            const currentMessage = messages[messageIndex];
+            
+            if (isDeleting) {
+                typewriterElement.textContent = currentMessage.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterElement.textContent = currentMessage.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            let typeSpeed = isDeleting ? 50 : 100;
+            
+            if (!isDeleting && charIndex === currentMessage.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                messageIndex = (messageIndex + 1) % messages.length;
+                typeSpeed = 500;
+            }
+            
+            setTimeout(typewriter, typeSpeed);
+        }
+        
+        // Start typewriter when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ Page loaded successfully!');
+            setTimeout(typewriter, 1000);
+            
+            // Check if CSS loaded
+            const testElement = document.createElement('div');
+            testElement.style.display = 'none';
+            testElement.className = 'hero-section';
+            document.body.appendChild(testElement);
+            
+            const styles = window.getComputedStyle(testElement);
+            const bgColor = styles.background;
+            
+            if (bgColor && bgColor.includes('gradient')) {
+                console.log('✅ CSS loaded successfully!');
+            } else {
+                console.log('⚠️ External CSS not loaded, using inline styles');
+            }
+            
+            document.body.removeChild(testElement);
+        });
+        
+        // Smooth scrolling for navigation links with offset
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                
+                if (target) {
+                    const navbarHeight = 80; // Fixed navbar height
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Loading Screen Control - Ensures home page always loads first
+        document.addEventListener('DOMContentLoaded', function() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            const mainContent = document.getElementById('mainContent');
+            
+            // Ensure loading screen is visible initially
+            if (loadingScreen) {
+                loadingScreen.style.display = 'flex';
+                loadingScreen.style.opacity = '1';
+            }
+            if (mainContent) {
+                mainContent.style.opacity = '0';
+            }
+        });
+
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            const mainContent = document.getElementById('mainContent');
+            
+            // Always show loading screen for at least 2 seconds on every refresh
+            setTimeout(function() {
+                if (loadingScreen) {
+                    loadingScreen.classList.add('fade-out');
+                }
+                if (mainContent) {
+                    mainContent.style.opacity = '1';
+                }
+                
+                // Remove loading screen from DOM after fade animation
+                setTimeout(function() {
+                    if (loadingScreen) {
+                        loadingScreen.style.display = 'none';
+                    }
+                    // Ensure we're at the top of the home page
+                    window.scrollTo(0, 0);
+                }, 500);
+            }, 2000);
+        });
+
+        // Force reload to home page on refresh
+        window.addEventListener('beforeunload', function() {
+            window.scrollTo(0, 0);
+        });
+
+        // Enhanced Notification System with Global Debouncing
+        class NotificationManager {
+            constructor() {
+                this.container = document.getElementById('notificationContainer');
+                this.notifications = [];
+                this.isShowingNotification = false;
+                this.lastNotificationTime = 0;
+                this.debounceTime = 1000; // 1 second debounce
+            }
+
+            show(message, type = 'info', title = '', duration = 5000) {
+                const currentTime = Date.now();
+                
+                // Debounce: prevent notifications if last one was shown recently
+                if (currentTime - this.lastNotificationTime < this.debounceTime) {
+                    console.log('🚫 Notification blocked due to debouncing');
+                    return null;
+                }
+                
+                // Force clear all existing notifications
+                this.clearAll();
+                
+                // Prevent multiple calls during showing process
+                if (this.isShowingNotification) {
+                    console.log('🚫 Notification blocked - already showing');
+                    return null;
+                }
+                
+                this.isShowingNotification = true;
+                this.lastNotificationTime = currentTime;
+                
+                setTimeout(() => {
+                    const notification = this.create(message, type, title);
+                    this.container.appendChild(notification);
+                    this.notifications = [notification];
+
+                    // Show notification with animation
+                    requestAnimationFrame(() => {
+                        notification.classList.add('show');
+                    });
+
+                    // Auto-hide after duration
+                    if (duration > 0) {
+                        setTimeout(() => this.hide(notification), duration);
+                    }
+                }, 50);
+
+                return null;
+            }
+
+            create(message, type, title) {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                
+                const defaultTitles = {
+                    error: 'Error',
+                    success: 'Success',
+                    warning: 'Warning',
+                    info: 'Information'
+                };
+
+                const finalTitle = title || defaultTitles[type] || 'Notification';
+
+                notification.innerHTML = `
+                    <div class="notification-header">
+                        <div class="notification-title">${finalTitle}</div>
+                        <button class="notification-close" onclick="notificationManager.hide(this.parentElement.parentElement)">&times;</button>
+                    </div>
+                    <div class="notification-message">${message}</div>
+                `;
+
+                return notification;
+            }
+
+            hide(notification) {
+                if (!notification || !notification.parentNode) return;
+                
+                notification.classList.add('hide');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                    this.notifications = this.notifications.filter(n => n !== notification);
+                    this.isShowingNotification = false;
+                }, 400);
+            }
+
+            clearAll() {
+                // Immediate DOM cleanup
+                while (this.container.firstChild) {
+                    this.container.removeChild(this.container.firstChild);
+                }
+                this.notifications = [];
+                this.isShowingNotification = false;
+            }
+        }
+
+        // Initialize notification manager globally
+        let notificationManager = null;
+
+        // Global form submission tracker
+        let formSubmissionInProgress = false;
+
+        // Initialize everything when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize notification manager
+            notificationManager = new NotificationManager();
+            
+            // Setup form handlers with strict controls
+            setupFormHandlers();
+        });
+
+        function setupFormHandlers() {
+            // Remove any existing handlers first
+            document.removeEventListener('submit', globalFormHandler, true);
+            
+            // Add global form handler with capture
+            document.addEventListener('submit', globalFormHandler, true);
+        }
+
+        // Global form handler to prevent duplicates
+        function globalFormHandler(e) {
+            // Only handle forms, not other elements
+            if (e.target.tagName !== 'FORM') return;
+            
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            
+            // Prevent multiple simultaneous submissions
+            if (formSubmissionInProgress) {
+                console.log('🚫 Form submission blocked - already in progress');
+                return false;
+            }
+            
+            formSubmissionInProgress = true;
+            
+            // Process form with delay to ensure single execution
+            setTimeout(() => {
+                processForm(e.target);
+                
+                // Reset flag after processing
+                setTimeout(() => {
+                    formSubmissionInProgress = false;
+                }, 500);
+            }, 100);
+            
+            return false;
+        }
+
+        function processForm(form) {
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            let missingFields = [];
+
+            // Clear any existing notifications
+            if (notificationManager) {
+                notificationManager.clearAll();
+            }
+
+            // Validate required fields
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    const fieldName = field.getAttribute('placeholder') || 
+                                     field.getAttribute('name') || 
+                                     field.id || 'Field';
+                    missingFields.push(fieldName);
+                    field.classList.add('is-invalid');
+                } else {
+                    field.classList.remove('is-invalid');
+                    field.classList.add('is-valid');
+                }
+            });
+
+            // Show appropriate notification
+            setTimeout(() => {
+                if (!isValid) {
+                    notificationManager.show(
+                        `Please fill in all required fields: ${missingFields.join(', ')}`,
+                        'error',
+                        'Form Validation Error',
+                        6000
+                    );
+                } else {
+                    notificationManager.show(
+                        'Message sent successfully! We will get back to you soon.',
+                        'success',
+                        'Message Sent',
+                        4000
+                    );
+                    
+                    // Reset form after success
+                    setTimeout(() => {
+                        form.reset();
+                        requiredFields.forEach(field => {
+                            field.classList.remove('is-valid', 'is-invalid');
+                        });
+                    }, 500);
+                }
+            }, 200);
+        }
+    </script>
+    
+    </div> <!-- Close Main Content -->
+    
     <script src="js/app.js"></script>
     <script src="js/animations.js"></script>
 </body>

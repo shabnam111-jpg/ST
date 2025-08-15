@@ -5,9 +5,10 @@ const firebaseConfig = {
   apiKey: "AIzaSyDr5tsCeLLSJjlZBZxMW2CogIrIB3g354o",
   authDomain: "st-a-36f5a.firebaseapp.com",
   projectId: "st-a-36f5a",
-  storageBucket: "st-a-36f5a.firebasestorage.app",
+  storageBucket: "st-a-36f5a.appspot.com",
   messagingSenderId: "95782977743",
-  appId: "1:95782977743:web:0d2e61a8409542204937ba"
+  appId: "1:95782977743:web:0d2e61a8409542204937ba",
+  measurementId: "G-YPYQ25MZRK"
 };
 
 // Initialize Firebase

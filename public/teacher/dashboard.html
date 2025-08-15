@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - ST Appointments</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">
+                <i class="fas fa-graduation-cap me-2 text-success"></i>
+                ST Appointments
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="userName">
+                            <i class="fas fa-chalkboard-teacher me-1"></i>
+                            <span>Teacher Demo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-1"></i>
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header bg-success-gradient">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="h2 mb-2">
+                        <i class="fas fa-chalkboard-teacher me-2"></i>
+                        Teacher Dashboard
+                    </h1>
+                    <p class="mb-0">Manage your appointments and connect with students.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <button class="btn btn-light" onclick="refreshDashboard()">
+                        <i class="fas fa-refresh me-2"></i>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 mb-4">
+                <div class="sidebar">
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#dashboard" onclick="showSection('dashboard')">
+                            <i class="fas fa-home"></i>
+                            Dashboard
+                        </a>
+                        <a class="nav-link" href="#appointments" onclick="showSection('appointments')">
+                            <i class="fas fa-calendar-check"></i>
+                            Appointment Requests
+                        </a>
+                        <a class="nav-link" href="#schedule" onclick="showSection('schedule')">
+                            <i class="fas fa-calendar-alt"></i>
+                            My Schedule
+                        </a>
+                        <a class="nav-link" href="#students" onclick="showSection('students')">
+                            <i class="fas fa-user-graduate"></i>
+                            My Students
+                        </a>
+                        <a class="nav-link" href="#messages" onclick="showSection('messages')">
+                            <i class="fas fa-envelope"></i>
+                            Messages
+                        </a>
+                        <a class="nav-link" href="#profile" onclick="showSection('profile')">
+                            <i class="fas fa-user-cog"></i>
+                            Profile Settings
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="col-lg-9">
+                <!-- Dashboard Overview -->
+                <div id="dashboard-section" class="dashboard-section">
+                    <!-- Quick Stats -->
+                    <div class="row mb-4">
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card text-center">
+                                <h3 class="text-success">8</h3>
+                                <p class="text-muted mb-0">Pending Requests</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card text-center">
+                                <h3 class="text-primary">15</h3>
+                                <p class="text-muted mb-0">This Week</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card text-center">
+                                <h3 class="text-info">45</h3>
+                                <p class="text-muted mb-0">Total Students</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card text-center">
+                                <h3 class="text-warning">4.8</h3>
+                                <p class="text-muted mb-0">Rating</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Appointment Requests -->
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-clock me-2"></i>
+                            Recent Appointment Requests
+                        </h5>
+                        <div class="table-container">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Subject</th>
+                                        <th>Requested Time</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="user-icon student me-2" style="width: 40px; height: 40px; font-size: 1rem;">
+                                                    <i class="fas fa-user-graduate"></i>
+                                                </div>
+                                                <span>John Doe</span>
+                                            </div>
+                                        </td>
+                                        <td>Mathematics</td>
+                                        <td>Dec 15, 2024 - 2:00 PM</td>
+                                        <td><span class="appointment-status pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-success me-1">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="user-icon student me-2" style="width: 40px; height: 40px; font-size: 1rem;">
+                                                    <i class="fas fa-user-graduate"></i>
+                                                </div>
+                                                <span>Jane Smith</span>
+                                            </div>
+                                        </td>
+                                        <td>Mathematics</td>
+                                        <td>Dec 18, 2024 - 10:00 AM</td>
+                                        <td><span class="appointment-status pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-success me-1">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Today's Schedule -->
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-calendar-day me-2"></i>
+                            Today's Schedule
+                        </h5>
+                        <div class="appointment-card">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-icon student me-2" style="width: 50px; height: 50px;">
+                                            <i class="fas fa-user-graduate"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">Alice Johnson</h6>
+                                            <small class="text-muted">Grade 12</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div>
+                                        <i class="fas fa-clock me-1 text-muted"></i>
+                                        <small>10:00 AM - 11:00 AM</small>
+                                    </div>
+                                    <div>
+                                        <i class="fas fa-book me-1 text-muted"></i>
+                                        <small>Mathematics</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="appointment-status approved">Confirmed</span>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-video"></i> Join
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-comment"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="appointment-card">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-icon student me-2" style="width: 50px; height: 50px;">
+                                            <i class="fas fa-user-graduate"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">Bob Wilson</h6>
+                                            <small class="text-muted">Grade 11</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div>
+                                        <i class="fas fa-clock me-1 text-muted"></i>
+                                        <small>2:00 PM - 3:00 PM</small>
+                                    </div>
+                                    <div>
+                                        <i class="fas fa-book me-1 text-muted"></i>
+                                        <small>Mathematics</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="appointment-status approved">Confirmed</span>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-video"></i> Join
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-comment"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointments Section -->
+                <div id="appointments-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-calendar-check me-2"></i>
+                            Appointment Requests
+                        </h5>
+                        <p class="text-muted">Review and manage student appointment requests.</p>
+                        
+                        <!-- Filters -->
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <select class="form-select">
+                                    <option>All Requests</option>
+                                    <option>Pending</option>
+                                    <option>Approved</option>
+                                    <option>Rejected</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Request Cards -->
+                        <div class="appointment-card">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="user-icon student me-3" style="width: 50px; height: 50px;">
+                                            <i class="fas fa-user-graduate"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">John Doe</h6>
+                                            <small class="text-muted">Grade 12 - Mathematics</small>
+                                        </div>
+                                    </div>
+                                    <p class="mb-2"><strong>Message:</strong> I need help with calculus problems for my upcoming exam.</p>
+                                    <p class="mb-0">
+                                        <i class="fas fa-calendar me-1"></i> Dec 15, 2024 at 2:00 PM
+                                        <span class="ms-3"><i class="fas fa-clock me-1"></i> 1 hour</span>
+                                    </p>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <span class="appointment-status pending mb-2 d-block">Pending</span>
+                                    <button class="btn btn-success btn-sm me-1">
+                                        <i class="fas fa-check me-1"></i>Approve
+                                    </button>
+                                    <button class="btn btn-danger btn-sm">
+                                        <i class="fas fa-times me-1"></i>Reject
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Section -->
+                <div id="schedule-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">
+                                <i class="fas fa-calendar-alt me-2"></i>
+                                My Schedule
+                            </h5>
+                            <button class="btn btn-success">
+                                <i class="fas fa-plus me-2"></i>Set Availability
+                            </button>
+                        </div>
+                        <p class="text-muted">Manage your weekly schedule and availability.</p>
+                        
+                        <!-- Weekly Calendar View -->
+                        <div class="table-container">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Monday</th>
+                                        <th>Tuesday</th>
+                                        <th>Wednesday</th>
+                                        <th>Thursday</th>
+                                        <th>Friday</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>9:00 AM</strong></td>
+                                        <td class="bg-light">Available</td>
+                                        <td class="bg-success text-white">John D.</td>
+                                        <td class="bg-light">Available</td>
+                                        <td class="bg-warning text-dark">Jane S.</td>
+                                        <td class="bg-light">Available</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>10:00 AM</strong></td>
+                                        <td class="bg-success text-white">Alice J.</td>
+                                        <td class="bg-light">Available</td>
+                                        <td class="bg-light">Available</td>
+                                        <td class="bg-light">Available</td>
+                                        <td class="bg-success text-white">Bob W.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>2:00 PM</strong></td>
+                                        <td class="bg-light">Available</td>
+                                        <td class="bg-light">Available</td>
+                                        <td class="bg-success text-white">Mike R.</td>
+                                        <td class="bg-light">Available</td>
+                                        <td class="bg-light">Available</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Section -->
+                <div id="students-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-user-graduate me-2"></i>
+                            My Students
+                        </h5>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" placeholder="Search students...">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="user-type-card">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="user-icon student me-3">
+                                            <i class="fas fa-user-graduate"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-1">John Doe</h5>
+                                            <p class="text-muted mb-0">Grade 12</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mb-3">Last appointment: Dec 10, 2024</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-primary">Active</span>
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-comment me-1"></i>Message
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="user-type-card">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="user-icon student me-3">
+                                            <i class="fas fa-user-graduate"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-1">Jane Smith</h5>
+                                            <p class="text-muted mb-0">Grade 11</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mb-3">Last appointment: Dec 8, 2024</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-primary">Active</span>
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-comment me-1"></i>Message
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Section -->
+                <div id="messages-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-envelope me-2"></i>
+                            Messages
+                        </h5>
+                        
+                        <div class="message-card">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="mb-0">John Doe</h6>
+                                <small class="text-muted">30 minutes ago</small>
+                            </div>
+                            <p class="mb-2">Thank you for the session today. The calculus concepts are much clearer now!</p>
+                            <button class="btn btn-sm btn-outline-primary">Reply</button>
+                        </div>
+
+                        <div class="message-card unread">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="mb-0">Jane Smith</h6>
+                                <small class="text-muted">2 hours ago</small>
+                            </div>
+                            <p class="mb-2">Can we reschedule tomorrow's appointment? I have a family emergency.</p>
+                            <button class="btn btn-sm btn-outline-primary">Reply</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Section -->
+                <div id="profile-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-user-cog me-2"></i>
+                            Profile Settings
+                        </h5>
+                        
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" value="Teacher Demo">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" value="teacher@demo.com" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" value="+1234567890">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Subject</label>
+                                    <select class="form-select">
+                                        <option>Mathematics</option>
+                                        <option>Physics</option>
+                                        <option>Chemistry</option>
+                                        <option>English</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Bio</label>
+                                    <textarea class="form-control" rows="4">Experienced mathematics teacher with 10+ years of teaching experience. Specialized in advanced calculus and algebra.</textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" style="position: fixed; top: 20px; right: 20px; z-index: 9999;"></div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.add('d-none');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.remove('d-none');
+            
+            // Update active nav link
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Logout functionality
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '../login.html';
+        }
+
+        // Refresh dashboard
+        function refreshDashboard() {
+            location.reload();
+        }
+
+        // Notification System
+        class NotificationManager {
+            constructor() {
+                this.container = document.getElementById('notificationContainer');
+            }
+
+            show(message, type = 'info', duration = 4000) {
+                const notification = document.createElement('div');
+                notification.className = `alert alert-${type} notification-glass`;
+                notification.style.cssText = `
+                    background: rgba(255, 255, 255, 0.95);
+                    backdrop-filter: blur(20px);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    border-radius: 15px;
+                    padding: 15px 20px;
+                    margin-bottom: 10px;
+                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+                    animation: slideInFromRight 0.3s ease-out;
+                    min-width: 300px;
+                `;
+
+                notification.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-${this.getIcon(type)} me-2"></i>
+                        <span>${message}</span>
+                        <button type="button" class="btn-close ms-auto" onclick="this.parentElement.parentElement.remove()"></button>
+                    </div>
+                `;
+
+                this.container.appendChild(notification);
+
+                if (duration > 0) {
+                    setTimeout(() => {
+                        if (notification.parentElement) {
+                            notification.style.animation = 'slideOutToRight 0.3s ease-in';
+                            setTimeout(() => notification.remove(), 300);
+                        }
+                    }, duration);
+                }
+            }
+
+            getIcon(type) {
+                const icons = {
+                    'success': 'check-circle',
+                    'danger': 'exclamation-triangle',
+                    'warning': 'exclamation-circle',
+                    'info': 'info-circle'
+                };
+                return icons[type] || 'info-circle';
+            }
+        }
+
+        const notificationManager = new NotificationManager();
+
+        // Welcome notification
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                notificationManager.show('Welcome to your Teacher Dashboard!', 'success');
+            }, 1000);
+        });
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInFromRight {
+                0% {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                100% {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOutToRight {
+                0% {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

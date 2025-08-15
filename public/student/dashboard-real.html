@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - ST Appointments</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            min-height: 100vh;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            height: fit-content;
+        }
+        
+        .sidebar .nav-link {
+            color: #64748b;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .sidebar .nav-link:hover {
+            background: rgba(37, 99, 235, 0.1);
+            color: #2563eb;
+            transform: translateX(5px);
+        }
+        
+        .sidebar .nav-link.active {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            color: white;
+        }
+        
+        .sidebar .nav-link i {
+            width: 20px;
+            margin-right: 12px;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .appointment-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .appointment-status.pending {
+            background: #fef3c7;
+            color: #d97706;
+            border: 1px solid #f59e0b;
+        }
+        
+        .appointment-status.approved {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+        
+        .appointment-status.completed {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #3b82f6;
+        }
+        
+        .appointment-status.cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+        
+        .teacher-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .teacher-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        
+        .user-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .error-message {
+            display: none;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        
+        .table th {
+            border-bottom: 2px solid #e5e7eb;
+            font-weight: 600;
+            color: #374151;
+            padding: 12px 8px;
+        }
+        
+        .table td {
+            padding: 12px 8px;
+            vertical-align: middle;
+        }
+        
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .form-control:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .alert {
+            border-radius: 10px;
+            border: none;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .notification-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            padding: 1rem;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification-toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">
+                <i class="fas fa-graduation-cap me-2 text-primary"></i>
+                ST Appointments
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i>
+                            <span id="userName">Loading...</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="showSection('profile')">
+                                <i class="fas fa-user me-2"></i>Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt me-2"></i>Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="h2 mb-2">
+                        <i class="fas fa-tachometer-alt me-2"></i>
+                        Student Dashboard
+                    </h1>
+                    <p class="mb-0 opacity-75">Welcome back! Manage your appointments and connect with teachers.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <button class="btn btn-light" onclick="loadDashboardData()">
+                        <i class="fas fa-refresh me-2"></i>Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 mb-4">
+                <div class="sidebar">
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#" onclick="showSection('dashboard')">
+                            <i class="fas fa-home"></i>
+                            Dashboard
+                        </a>
+                        <a class="nav-link" href="#" onclick="showSection('appointments')">
+                            <i class="fas fa-calendar-check"></i>
+                            My Appointments
+                        </a>
+                        <a class="nav-link" href="#" onclick="showSection('teachers')">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            Find Teachers
+                        </a>
+                        <a class="nav-link" href="#" onclick="showSection('messages')">
+                            <i class="fas fa-envelope"></i>
+                            Messages
+                            <span class="badge bg-primary ms-auto" id="unreadCount" style="display: none;">0</span>
+                        </a>
+                        <a class="nav-link" href="#" onclick="showSection('profile')">
+                            <i class="fas fa-user-cog"></i>
+                            Profile
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="col-lg-9">
+                <!-- Dashboard Overview -->
+                <div id="dashboard-section" class="dashboard-section">
+                    <!-- Loading State -->
+                    <div id="dashboardLoading" class="loading-spinner">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Loading dashboard...</p>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="dashboardError" class="error-message">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <span>Failed to load dashboard data. Please try again.</span>
+                        <button class="btn btn-sm btn-outline-danger ms-2" onclick="loadDashboardData()">Retry</button>
+                    </div>
+
+                    <!-- Dashboard Content -->
+                    <div id="dashboardContent" style="display: none;">
+                        <!-- Quick Stats -->
+                        <div class="row mb-4">
+                            <div class="col-md-3 mb-3">
+                                <div class="stat-card text-center">
+                                    <h3 class="text-primary" id="totalAppointments">0</h3>
+                                    <p class="text-muted mb-0">Total Appointments</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="stat-card text-center">
+                                    <h3 class="text-warning" id="pendingAppointments">0</h3>
+                                    <p class="text-muted mb-0">Pending</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="stat-card text-center">
+                                    <h3 class="text-success" id="approvedAppointments">0</h3>
+                                    <p class="text-muted mb-0">Approved</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="stat-card text-center">
+                                    <h3 class="text-info" id="availableTeachers">0</h3>
+                                    <p class="text-muted mb-0">Available Teachers</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Appointments -->
+                        <div class="dashboard-card">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-calendar-alt me-2"></i>
+                                    Recent Appointments
+                                </h5>
+                                <button class="btn btn-primary btn-sm" onclick="showSection('teachers')">
+                                    <i class="fas fa-plus me-2"></i>Book New
+                                </button>
+                            </div>
+                            
+                            <div id="recentAppointmentsContainer">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Teacher</th>
+                                                <th>Subject</th>
+                                                <th>Date & Time</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recentAppointmentsTable">
+                                            <!-- Dynamic content will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div id="noRecentAppointments" class="text-center py-4" style="display: none;">
+                                    <i class="fas fa-calendar-times text-muted" style="font-size: 3rem;"></i>
+                                    <h5 class="mt-3 text-muted">No appointments yet</h5>
+                                    <p class="text-muted">Book your first appointment with a teacher!</p>
+                                    <button class="btn btn-primary" onclick="showSection('teachers')">
+                                        <i class="fas fa-search me-2"></i>Find Teachers
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="dashboard-card">
+                            <h5 class="mb-3">
+                                <i class="fas fa-bolt me-2"></i>
+                                Quick Actions
+                            </h5>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <button class="btn btn-outline-primary w-100" onclick="showSection('teachers')">
+                                        <i class="fas fa-search me-2"></i>
+                                        Find Teachers
+                                    </button>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <button class="btn btn-outline-success w-100" onclick="showSection('appointments')">
+                                        <i class="fas fa-calendar-alt me-2"></i>
+                                        View Appointments
+                                    </button>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <button class="btn btn-outline-info w-100" onclick="showSection('messages')">
+                                        <i class="fas fa-envelope me-2"></i>
+                                        Messages
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Sections (Appointments, Teachers, Messages, Profile) -->
+                <div id="appointments-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">
+                                <i class="fas fa-calendar-check me-2"></i>
+                                My Appointments
+                            </h5>
+                            <div class="d-flex gap-2">
+                                <select class="form-select form-select-sm" id="appointmentFilter" onchange="loadAppointments()">
+                                    <option value="">All Status</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                                <button class="btn btn-primary btn-sm" onclick="showSection('teachers')">
+                                    <i class="fas fa-plus me-2"></i>Book New
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="appointmentsContainer">
+                            <div id="appointmentsLoading" class="loading-spinner">
+                                <div class="spinner-border text-primary" role="status"></div>
+                                <p class="mt-2 text-muted">Loading appointments...</p>
+                            </div>
+                            
+                            <div id="appointmentsList">
+                                <!-- Dynamic content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="teachers-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-chalkboard-teacher me-2"></i>
+                            Find Teachers
+                        </h5>
+                        
+                        <!-- Search and Filter -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" id="teacherSearch" placeholder="Search by name or subject...">
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="departmentFilter">
+                                    <option value="">All Departments</option>
+                                    <option value="Mathematics">Mathematics</option>
+                                    <option value="Science">Science</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="English">English</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-primary w-100" onclick="searchTeachers()">
+                                    <i class="fas fa-search me-2"></i>Search
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="teachersContainer">
+                            <div id="teachersLoading" class="loading-spinner">
+                                <div class="spinner-border text-primary" role="status"></div>
+                                <p class="mt-2 text-muted">Loading teachers...</p>
+                            </div>
+                            
+                            <div id="teachersList" class="row">
+                                <!-- Dynamic content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="messages-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-envelope me-2"></i>
+                            Messages
+                        </h5>
+                        <div class="text-center py-5">
+                            <i class="fas fa-comments text-muted" style="font-size: 3rem;"></i>
+                            <h5 class="mt-3 text-muted">Messages coming soon!</h5>
+                            <p class="text-muted">Real-time messaging with teachers will be available soon.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="profile-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-user-cog me-2"></i>
+                            Profile Settings
+                        </h5>
+                        
+                        <form id="profileForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="phone">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Student ID</label>
+                                    <input type="text" class="form-control" id="studentId">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Grade/Year</label>
+                                    <select class="form-select" id="grade">
+                                        <option value="">Select Grade</option>
+                                        <option value="9">Grade 9</option>
+                                        <option value="10">Grade 10</option>
+                                        <option value="11">Grade 11</option>
+                                        <option value="12">Grade 12</option>
+                                        <option value="undergraduate">Undergraduate</option>
+                                        <option value="graduate">Graduate</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Appointment Modal -->
+    <div class="modal fade" id="bookAppointmentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-calendar-plus me-2"></i>Book Appointment
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookAppointmentForm">
+                        <input type="hidden" id="selectedTeacherId">
+                        <div class="mb-3">
+                            <label class="form-label">Teacher</label>
+                            <input type="text" class="form-control" id="selectedTeacherName" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-control" id="appointmentSubject" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-control" id="appointmentDate" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Start Time</label>
+                                <input type="time" class="form-control" id="startTime" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">End Time</label>
+                                <input type="time" class="form-control" id="endTime" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Purpose</label>
+                            <textarea class="form-control" id="appointmentPurpose" rows="3" required 
+                                placeholder="Please describe what you'd like to discuss..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Additional Notes (Optional)</label>
+                            <textarea class="form-control" id="appointmentNotes" rows="2"
+                                placeholder="Any additional information..."></textarea>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="isOnline">
+                            <label class="form-check-label" for="isOnline">
+                                Online Meeting (Video Call)
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="submitBooking()" id="submitBookingBtn">
+                        <i class="fas fa-paper-plane me-2"></i>Book Appointment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global variables
+        let currentUser = null;
+        let authToken = null;
+        let teachers = [];
+        let appointments = [];
+
+        // API Base URL - automatically detect the correct server
+        const API_BASE = `${window.location.protocol}//${window.location.hostname}:3004/api`;
+
+        // Initialize the dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthentication();
+        });
+
+        // Check if user is authenticated
+        function checkAuthentication() {
+            authToken = localStorage.getItem('token');
+            const userData = localStorage.getItem('user');
+
+            console.log('Student Dashboard - Checking authentication...');
+            console.log('Token found:', !!authToken);
+            console.log('User data found:', !!userData);
+
+            if (!authToken || !userData) {
+                console.log('No token or user data, redirecting to login');
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = '../login.html';
+                return;
+            }
+
+            // Validate token format
+            try {
+                const decoded = JSON.parse(atob(authToken));
+                console.log('Token decoded successfully:', decoded);
+                
+                if (Date.now() > decoded.exp) {
+                    console.log('Token expired, redirecting to login');
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    window.location.href = '../login.html';
+                    return;
+                }
+            } catch (tokenError) {
+                console.error('Token validation error:', tokenError);
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = '../login.html';
+                return;
+            }
+
+            try {
+                currentUser = JSON.parse(userData);
+                console.log('Student Dashboard - Current User Data:', currentUser);
+                
+                if (currentUser.role !== 'student') {
+                    showNotification('Access denied. Students only.', 'error');
+                    setTimeout(() => {
+                        window.location.href = '../login.html';
+                    }, 2000);
+                    return;
+                }
+
+                // Update UI with user info
+                                const displayName =
+                                    currentUser.firstName && currentUser.lastName
+                                        ? `${currentUser.firstName} ${currentUser.lastName}`
+                                        : currentUser.firstName || currentUser.lastName || currentUser.email || 'Student';
+                console.log('Display Name:', displayName);
+                document.getElementById('userName').textContent = displayName;
+                
+                // Load dashboard data
+                loadDashboardData();
+                
+            } catch (error) {
+                console.error('Error parsing user data:', error);
+                logout();
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            showLoading('dashboard');
+            
+            try {
+                // Load appointments and teachers in parallel
+                await Promise.all([
+                    loadAppointments(),
+                    loadTeachers()
+                ]);
+                
+                updateDashboardStats();
+                hideLoading('dashboard');
+                
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                showError('dashboard', 'Failed to load dashboard data');
+            }
+        }
+
+        // Load appointments
+        async function loadAppointments() {
+            try {
+                const response = await fetch(`${API_BASE}/appointments`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    appointments = data.appointments || [];
+                    updateAppointmentsUI();
+                } else {
+                    throw new Error('Failed to load appointments');
+                }
+            } catch (error) {
+                console.error('Error loading appointments:', error);
+                // Use demo data if server is not available
+                appointments = getDemoAppointments();
+                updateAppointmentsUI();
+            }
+        }
+
+        // Load teachers
+        async function loadTeachers() {
+            try {
+                const response = await fetch(`${API_BASE}/teachers`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    teachers = data.teachers || [];
+                    updateTeachersUI();
+                } else {
+                    throw new Error('Failed to load teachers');
+                }
+            } catch (error) {
+                console.error('Error loading teachers:', error);
+                // Use demo data if server is not available
+                teachers = getDemoTeachers();
+                updateTeachersUI();
+            }
+        }
+
+        // Update dashboard statistics
+        function updateDashboardStats() {
+            const totalCount = appointments.length;
+            const pendingCount = appointments.filter(apt => apt.status === 'pending').length;
+            const approvedCount = appointments.filter(apt => apt.status === 'approved').length;
+            const teacherCount = teachers.length;
+
+            document.getElementById('totalAppointments').textContent = totalCount;
+            document.getElementById('pendingAppointments').textContent = pendingCount;
+            document.getElementById('approvedAppointments').textContent = approvedCount;
+            document.getElementById('availableTeachers').textContent = teacherCount;
+        }
+
+        // Update appointments UI
+        function updateAppointmentsUI() {
+            const tableBody = document.getElementById('recentAppointmentsTable');
+            const noAppointments = document.getElementById('noRecentAppointments');
+            const appointmentsList = document.getElementById('appointmentsList');
+
+            if (appointments.length === 0) {
+                if (tableBody) tableBody.innerHTML = '';
+                if (noAppointments) noAppointments.style.display = 'block';
+                if (appointmentsList) appointmentsList.innerHTML = '<div class="text-center py-5"><p class="text-muted">No appointments found.</p></div>';
+                return;
+            }
+
+            if (noAppointments) noAppointments.style.display = 'none';
+
+            // Update recent appointments table (dashboard)
+            if (tableBody) {
+                const recentAppointments = appointments.slice(0, 5);
+                tableBody.innerHTML = recentAppointments.map(apt => `
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="user-icon me-2">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <span>${getTeacherName(apt.teacher)}</span>
+                            </div>
+                        </td>
+                        <td>${apt.subject}</td>
+                        <td>${formatDateTime(apt.date, apt.startTime)}</td>
+                        <td><span class="appointment-status ${apt.status}">${apt.status}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="viewAppointment('${apt._id}')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            // Update full appointments list
+            if (appointmentsList) {
+                const filterValue = document.getElementById('appointmentFilter')?.value || '';
+                const filteredAppointments = filterValue ? 
+                    appointments.filter(apt => apt.status === filterValue) : appointments;
+
+                appointmentsList.innerHTML = filteredAppointments.map(apt => `
+                    <div class="teacher-card mb-3">
+                        <div class="row align-items-center">
+                            <div class="col-md-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="user-icon me-3">
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">${getTeacherName(apt.teacher)}</h6>
+                                        <small class="text-muted">${apt.subject}</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar me-1"></i>${formatDate(apt.date)}<br>
+                                    <i class="fas fa-clock me-1"></i>${apt.startTime} - ${apt.endTime}
+                                </small>
+                            </div>
+                            <div class="col-md-2">
+                                <span class="appointment-status ${apt.status}">${apt.status}</span>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button class="btn btn-sm btn-outline-primary me-1" onclick="viewAppointment('${apt._id}')">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                ${apt.status === 'pending' || apt.status === 'approved' ? `
+                                <button class="btn btn-sm btn-outline-danger" onclick="cancelAppointment('${apt._id}')">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Update teachers UI
+        function updateTeachersUI() {
+            const teachersList = document.getElementById('teachersList');
+            if (!teachersList) return;
+
+            if (teachers.length === 0) {
+                teachersList.innerHTML = '<div class="col-12 text-center py-5"><p class="text-muted">No teachers found.</p></div>';
+                return;
+            }
+
+            teachersList.innerHTML = teachers.map(teacher => `
+                <div class="col-md-6 mb-3 teacher-item" data-name="${teacher.firstName} ${teacher.lastName}" data-department="${teacher.department || ''}">
+                    <div class="teacher-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="user-icon me-3">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">${teacher.firstName} ${teacher.lastName}</h6>
+                                <small class="text-muted">${teacher.department || 'Teacher'}</small>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-3">${teacher.bio || 'Experienced teacher ready to help students succeed.'}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                ${teacher.subjects ? teacher.subjects.slice(0, 2).map(subject => 
+                                    `<span class="badge bg-light text-dark me-1">${subject}</span>`
+                                ).join('') : ''}
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openBookingModal('${teacher._id}', '${teacher.firstName} ${teacher.lastName}')">
+                                <i class="fas fa-calendar-plus me-1"></i>Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Open booking modal
+        function openBookingModal(teacherId, teacherName) {
+            const teacher = teachers.find(t => t._id === teacherId);
+            if (!teacher) {
+                showNotification('Teacher not found', 'error');
+                return;
+            }
+
+            document.getElementById('selectedTeacherId').value = teacherId;
+            document.getElementById('selectedTeacherName').value = teacherName;
+            document.getElementById('appointmentSubject').value = teacher.subjects ? teacher.subjects[0] : '';
+            
+            // Set minimum date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('appointmentDate').min = tomorrow.toISOString().split('T')[0];
+
+            const modal = new bootstrap.Modal(document.getElementById('bookAppointmentModal'));
+            modal.show();
+        }
+
+        // Submit booking
+        async function submitBooking() {
+            const form = document.getElementById('bookAppointmentForm');
+            const submitBtn = document.getElementById('submitBookingBtn');
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const formData = {
+                teacherId: document.getElementById('selectedTeacherId').value,
+                subject: document.getElementById('appointmentSubject').value,
+                date: document.getElementById('appointmentDate').value,
+                startTime: document.getElementById('startTime').value,
+                endTime: document.getElementById('endTime').value,
+                purpose: document.getElementById('appointmentPurpose').value,
+                notes: document.getElementById('appointmentNotes').value,
+                isOnline: document.getElementById('isOnline').checked
+            };
+
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Booking...';
+
+            try {
+                const response = await fetch(`${API_BASE}/appointments`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showNotification('Appointment booked successfully!', 'success');
+                    
+                    // Close modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('bookAppointmentModal'));
+                    modal.hide();
+                    
+                    // Refresh appointments
+                    await loadAppointments();
+                    updateDashboardStats();
+                    
+                    // Reset form
+                    form.reset();
+                } else {
+                    throw new Error(data.message || 'Failed to book appointment');
+                }
+            } catch (error) {
+                console.error('Error booking appointment:', error);
+                showNotification(error.message || 'Failed to book appointment', 'error');
+            } finally {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Book Appointment';
+            }
+        }
+
+        // Show/hide sections
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.add('d-none');
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(sectionName + '-section');
+            if (targetSection) {
+                targetSection.classList.remove('d-none');
+            }
+
+            // Update active nav link
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find and activate the correct nav link
+            const activeLink = document.querySelector(`.sidebar .nav-link[onclick="showSection('${sectionName}')"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // Load section-specific data
+            if (sectionName === 'appointments') {
+                showLoading('appointments');
+                loadAppointments().then(() => hideLoading('appointments'));
+            } else if (sectionName === 'teachers') {
+                showLoading('teachers');
+                loadTeachers().then(() => hideLoading('teachers'));
+            } else if (sectionName === 'profile') {
+                loadProfile();
+            }
+        }
+
+        // Load profile data
+        function loadProfile() {
+            if (currentUser) {
+                document.getElementById('firstName').value = currentUser.firstName || '';
+                document.getElementById('lastName').value = currentUser.lastName || '';
+                document.getElementById('email').value = currentUser.email || '';
+                document.getElementById('phone').value = currentUser.phone || '';
+                document.getElementById('studentId').value = currentUser.studentId || '';
+                document.getElementById('grade').value = currentUser.grade || '';
+            }
+        }
+
+        // Search teachers
+        function searchTeachers() {
+            const searchTerm = document.getElementById('teacherSearch').value.toLowerCase();
+            const department = document.getElementById('departmentFilter').value;
+            
+            const teacherItems = document.querySelectorAll('.teacher-item');
+            let visibleCount = 0;
+
+            teacherItems.forEach(item => {
+                const name = item.getAttribute('data-name').toLowerCase();
+                const dept = item.getAttribute('data-department');
+                
+                const matchesSearch = !searchTerm || name.includes(searchTerm);
+                const matchesDepartment = !department || dept === department;
+                
+                if (matchesSearch && matchesDepartment) {
+                    item.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0) {
+                document.getElementById('teachersList').innerHTML = 
+                    '<div class="col-12 text-center py-5"><p class="text-muted">No teachers found matching your criteria.</p></div>';
+            }
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '../login.html';
+        }
+
+        // Utility functions
+        function showLoading(section) {
+            const loading = document.getElementById(section + 'Loading');
+            if (loading) loading.style.display = 'block';
+            
+            const content = document.getElementById(section + 'Content');
+            if (content) content.style.display = 'none';
+        }
+
+        function hideLoading(section) {
+            const loading = document.getElementById(section + 'Loading');
+            if (loading) loading.style.display = 'none';
+            
+            const content = document.getElementById(section + 'Content');
+            if (content) content.style.display = 'block';
+        }
+
+        function showError(section, message) {
+            const error = document.getElementById(section + 'Error');
+            if (error) {
+                error.style.display = 'block';
+                error.querySelector('span').textContent = message;
+            }
+            hideLoading(section);
+        }
+
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = 'notification-toast show';
+            
+            const bgColor = {
+                'success': '#d1fae5',
+                'error': '#fee2e2', 
+                'warning': '#fef3c7',
+                'info': '#dbeafe'
+            }[type] || '#dbeafe';
+            
+            const textColor = {
+                'success': '#065f46',
+                'error': '#991b1b',
+                'warning': '#d97706', 
+                'info': '#1e40af'
+            }[type] || '#1e40af';
+            
+            notification.style.backgroundColor = bgColor;
+            notification.style.color = textColor;
+            
+            notification.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle'} me-2"></i>
+                    <span>${message}</span>
+                    <button type="button" class="btn-close ms-auto" onclick="this.parentElement.parentElement.remove()"></button>
+                </div>
+            `;
+            
+            container.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.classList.remove('show');
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        function getTeacherName(teacherId) {
+            const teacher = teachers.find(t => t._id === teacherId);
+            return teacher ? `${teacher.firstName} ${teacher.lastName}` : 'Unknown Teacher';
+        }
+
+        function formatDateTime(date, time) {
+            const dateObj = new Date(date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric',
+                year: 'numeric'
+            });
+            
+            const timeObj = new Date(`2000-01-01T${time}`);
+            const formattedTime = timeObj.toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+            
+            return `${formattedDate} - ${formattedTime}`;
+        }
+
+        function formatDate(date) {
+            const dateObj = new Date(date);
+            return dateObj.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric',
+                year: 'numeric'
+            });
+        }
+
+        // Demo data functions (fallback when server is not available)
+        function getDemoAppointments() {
+            return [
+                {
+                    _id: 'demo1',
+                    teacher: 'demo_teacher_001',
+                    subject: 'Mathematics',
+                    date: '2025-08-15',
+                    startTime: '14:00',
+                    endTime: '15:00',
+                    status: 'approved',
+                    purpose: 'Help with calculus problems'
+                },
+                {
+                    _id: 'demo2', 
+                    teacher: 'demo_teacher_002',
+                    subject: 'Physics',
+                    date: '2025-08-18',
+                    startTime: '10:00',
+                    endTime: '11:00',
+                    status: 'pending',
+                    purpose: 'Discuss quantum mechanics'
+                }
+            ];
+        }
+
+        function getDemoTeachers() {
+            return [
+                {
+                    _id: 'demo_teacher_001',
+                    firstName: 'John',
+                    lastName: 'Smith',
+                    department: 'Mathematics',
+                    subjects: ['Calculus', 'Algebra', 'Statistics'],
+                    bio: 'Experienced mathematics teacher with 10+ years of teaching experience.'
+                },
+                {
+                    _id: 'demo_teacher_002', 
+                    firstName: 'Sarah',
+                    lastName: 'Johnson',
+                    department: 'Science',
+                    subjects: ['Physics', 'Chemistry'],
+                    bio: 'Science educator passionate about making complex topics accessible.'
+                }
+            ];
+        }
+
+        // Make functions globally available
+        window.showSection = showSection;
+        window.logout = logout;
+        window.loadDashboardData = loadDashboardData;
+        window.openBookingModal = openBookingModal;
+        window.submitBooking = submitBooking;
+        window.searchTeachers = searchTeachers;
+        window.loadAppointments = loadAppointments;
+    </script>
+</body>
+</html>

@@ -98,11 +98,32 @@ body {
 /* Smooth scrolling */
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Add offset for fixed navbar */
+}
+
+/* Section scroll offset for fixed navbar */
+section[id] {
+    scroll-margin-top: 80px;
+}
+
+/* About section specific adjustment */
+#about {
+    scroll-margin-top: 100px;
+}
+
+/* Features section specific adjustment */
+#features {
+    scroll-margin-top: 80px;
+}
+
+/* Contact section specific adjustment */
+#contact {
+    scroll-margin-top: 80px;
 }
 
 /* Hero Section Enhanced */
 .hero-section {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #ff6b6b 75%, #4ecdc4 100%);
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 20%, #1e40af 40%, #0f172a 60%, #1e293b 80%, #334155 100%);
     background-size: 300% 300%;
     animation: gradientAnimation 8s ease infinite;
     min-height: 100vh;
@@ -253,6 +274,8 @@ html {
     background: rgba(255, 255, 255, 0.95) !important;
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
     transition: var(--transition);
+    height: 80px;
+    padding: 1rem 0;
 }
 
 .navbar-brand {
@@ -301,27 +324,28 @@ html {
     background: rgba(102, 126, 234, 0.1);
 }
 
-/* Enhanced Button Styles */
+/* Enhanced Button Styles - Simplified */
 .btn-hero-primary {
-    background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4d79ff);
-    background-size: 300% 300%;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
     border: none;
     color: white;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border-radius: 50px;
-    box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+    transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
-    animation: btnGradientShift 3s ease infinite;
+    z-index: 1;
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
 }
 
 .btn-hero-primary:hover {
-    transform: translateY(-5px) scale(1.05);
-    box-shadow: 0 20px 40px rgba(255, 107, 107, 0.6);
-    animation: btnGradientShift 0.5s ease infinite;
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
+    color: white;
 }
 
 .btn-hero-primary:active {
@@ -361,7 +385,7 @@ html {
     100% { background-position: 0% 50%; }
 }
 
-/* Ripple effect for buttons */
+/* Simplified ripple effect for buttons */
 .btn-hero-primary::before,
 .btn-hero-secondary::before {
     content: '';
@@ -371,24 +395,24 @@ html {
     width: 0;
     height: 0;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.4);
-    transition: width 0.6s, height 0.6s, top 0.6s, left 0.6s;
+    background: rgba(255, 255, 255, 0.3);
+    transition: all 0.4s ease;
     transform: translate(-50%, -50%);
     z-index: 0;
+    pointer-events: none;
 }
 
 .btn-hero-primary:hover::before,
 .btn-hero-secondary:hover::before {
-    width: 300px;
-    height: 300px;
+    width: 200px;
+    height: 200px;
 }
 
-.btn-hero-primary i,
-.btn-hero-secondary i,
-.btn-hero-primary span,
-.btn-hero-secondary span {
+.btn-hero-primary *,
+.btn-hero-secondary * {
     position: relative;
     z-index: 1;
+    pointer-events: none;
 }
 .form-container {
     background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
@@ -724,6 +748,117 @@ html {
 .alert-info {
     background-color: #e0f2fe;
     color: #0c4a6e;
+}
+
+/* Notification System - Prevents Overlapping */
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    max-width: 400px;
+    pointer-events: none;
+}
+
+.notification {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--box-shadow);
+    border-left: 4px solid;
+    pointer-events: auto;
+    transform: translateX(100%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: slideInRight 0.4s ease-out forwards;
+    opacity: 0;
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+}
+
+.notification.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.notification.hide {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.notification.error {
+    border-left-color: var(--danger-color);
+    background: rgba(254, 226, 226, 0.98);
+}
+
+.notification.success {
+    border-left-color: var(--success-color);
+    background: rgba(209, 250, 229, 0.98);
+}
+
+.notification.warning {
+    border-left-color: var(--warning-color);
+    background: rgba(254, 243, 199, 0.98);
+}
+
+.notification.info {
+    border-left-color: var(--accent-color);
+    background: rgba(224, 242, 254, 0.98);
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.notification-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--dark-color);
+}
+
+.notification-close {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #6b7280;
+    padding: 0;
+    line-height: 1;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.notification-close:hover {
+    color: var(--dark-color);
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.notification-message {
+    font-size: 0.85rem;
+    color: #6b7280;
+    line-height: 1.4;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
 }
 
 /* Responsive Design */

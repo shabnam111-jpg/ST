@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ST Appointments</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">
+                <i class="fas fa-graduation-cap me-2 text-warning"></i>
+                ST Appointments
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="userName">
+                            <i class="fas fa-user-shield me-1"></i>
+                            <span>Admin Demo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-1"></i>
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="h2 mb-2">
+                        <i class="fas fa-user-shield me-2"></i>
+                        Admin Dashboard
+                    </h1>
+                    <p class="mb-0">System administration and user management.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <button class="btn btn-light" onclick="refreshDashboard()">
+                        <i class="fas fa-refresh me-2"></i>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 mb-4">
+                <div class="sidebar">
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#dashboard" onclick="showSection('dashboard')">
+                            <i class="fas fa-home"></i>
+                            Dashboard
+                        </a>
+                        <a class="nav-link" href="#users" onclick="showSection('users')">
+                            <i class="fas fa-users"></i>
+                            User Management
+                        </a>
+                        <a class="nav-link" href="#appointments" onclick="showSection('appointments')">
+                            <i class="fas fa-calendar-check"></i>
+                            All Appointments
+                        </a>
+                        <a class="nav-link" href="#reports" onclick="showSection('reports')">
+                            <i class="fas fa-chart-bar"></i>
+                            Reports
+                        </a>
+                        <a class="nav-link" href="#settings" onclick="showSection('settings')">
+                            <i class="fas fa-cog"></i>
+                            System Settings
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="col-lg-9">
+                <!-- Dashboard Overview -->
+                <div id="dashboard-section" class="dashboard-section">
+                    <!-- Quick Stats -->
+                    <div class="row mb-4">
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card text-center">
+                                <h3 class="text-primary">125</h3>
+                                <p class="text-muted mb-0">Total Users</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card text-center">
+                                <h3 class="text-success">45</h3>
+                                <p class="text-muted mb-0">Teachers</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card text-center">
+                                <h3 class="text-info">78</h3>
+                                <p class="text-muted mb-0">Students</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card text-center">
+                                <h3 class="text-warning">234</h3>
+                                <p class="text-muted mb-0">Appointments</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-activity me-2"></i>
+                            Recent System Activity
+                        </h5>
+                        <div class="table-container">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Action</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Doe (Student)</td>
+                                        <td>Booked appointment with Dr. Smith</td>
+                                        <td>2 hours ago</td>
+                                        <td><span class="badge bg-success">Success</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dr. Smith (Teacher)</td>
+                                        <td>Approved appointment request</td>
+                                        <td>3 hours ago</td>
+                                        <td><span class="badge bg-success">Success</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jane Wilson (Teacher)</td>
+                                        <td>Updated availability schedule</td>
+                                        <td>5 hours ago</td>
+                                        <td><span class="badge bg-info">Info</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- System Status -->
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-server me-2"></i>
+                            System Status
+                        </h5>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <i class="fas fa-database text-success" style="font-size: 2rem;"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Database</h6>
+                                        <span class="badge bg-success">Online</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <i class="fas fa-server text-success" style="font-size: 2rem;"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Server</h6>
+                                        <span class="badge bg-success">Running</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <i class="fas fa-envelope text-success" style="font-size: 2rem;"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Email Service</h6>
+                                        <span class="badge bg-success">Active</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Section -->
+                <div id="users-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">
+                                <i class="fas fa-users me-2"></i>
+                                User Management
+                            </h5>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i>Add User
+                            </button>
+                        </div>
+                        
+                        <!-- Filters -->
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" placeholder="Search users...">
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select">
+                                    <option>All Roles</option>
+                                    <option>Students</option>
+                                    <option>Teachers</option>
+                                    <option>Admins</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Users Table -->
+                        <div class="table-container">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Joined</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Doe</td>
+                                        <td>john@demo.com</td>
+                                        <td><span class="badge bg-primary">Student</span></td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td>Dec 1, 2024</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">Edit</button>
+                                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dr. Smith</td>
+                                        <td>smith@demo.com</td>
+                                        <td><span class="badge bg-success">Teacher</span></td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td>Nov 15, 2024</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">Edit</button>
+                                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointments Section -->
+                <div id="appointments-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-calendar-check me-2"></i>
+                            All Appointments
+                        </h5>
+                        <p class="text-muted">Monitor all appointments across the system.</p>
+                        
+                        <!-- Appointment Stats -->
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h4 class="text-warning">15</h4>
+                                    <small>Pending</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h4 class="text-success">45</h4>
+                                    <small>Approved</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h4 class="text-primary">120</h4>
+                                    <small>Completed</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h4 class="text-danger">8</h4>
+                                    <small>Cancelled</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Appointments -->
+                        <div class="table-container">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Teacher</th>
+                                        <th>Subject</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Doe</td>
+                                        <td>Dr. Smith</td>
+                                        <td>Mathematics</td>
+                                        <td>Dec 15, 2024</td>
+                                        <td><span class="appointment-status approved">Approved</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jane Wilson</td>
+                                        <td>Prof. Johnson</td>
+                                        <td>Physics</td>
+                                        <td>Dec 16, 2024</td>
+                                        <td><span class="appointment-status pending">Pending</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Section -->
+                <div id="reports-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            System Reports
+                        </h5>
+                        <p class="text-muted">Generate and view system reports.</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="border rounded p-3">
+                                    <h6>User Registration Report</h6>
+                                    <p class="text-muted">Track new user registrations over time.</p>
+                                    <button class="btn btn-primary btn-sm">Generate Report</button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="border rounded p-3">
+                                    <h6>Appointment Analytics</h6>
+                                    <p class="text-muted">Analyze appointment booking patterns.</p>
+                                    <button class="btn btn-primary btn-sm">Generate Report</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div id="settings-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-cog me-2"></i>
+                            System Settings
+                        </h5>
+                        
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">System Name</label>
+                                    <input type="text" class="form-control" value="ST Appointments">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Admin Email</label>
+                                    <input type="email" class="form-control" value="admin@stapointments.com">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Max Appointment Duration (hours)</label>
+                                    <input type="number" class="form-control" value="2">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Time Zone</label>
+                                    <select class="form-select">
+                                        <option>UTC</option>
+                                        <option selected>EST</option>
+                                        <option>PST</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-save me-2"></i>Save Settings
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" style="position: fixed; top: 20px; right: 20px; z-index: 9999;"></div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.add('d-none');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.remove('d-none');
+            
+            // Update active nav link
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Logout functionality
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '../login.html';
+        }
+
+        // Refresh dashboard
+        function refreshDashboard() {
+            location.reload();
+        }
+
+        // Notification System
+        class NotificationManager {
+            constructor() {
+                this.container = document.getElementById('notificationContainer');
+            }
+
+            show(message, type = 'info', duration = 4000) {
+                const notification = document.createElement('div');
+                notification.className = `alert alert-${type} notification-glass`;
+                notification.style.cssText = `
+                    background: rgba(255, 255, 255, 0.95);
+                    backdrop-filter: blur(20px);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    border-radius: 15px;
+                    padding: 15px 20px;
+                    margin-bottom: 10px;
+                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+                    animation: slideInFromRight 0.3s ease-out;
+                    min-width: 300px;
+                `;
+
+                notification.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-${this.getIcon(type)} me-2"></i>
+                        <span>${message}</span>
+                        <button type="button" class="btn-close ms-auto" onclick="this.parentElement.parentElement.remove()"></button>
+                    </div>
+                `;
+
+                this.container.appendChild(notification);
+
+                if (duration > 0) {
+                    setTimeout(() => {
+                        if (notification.parentElement) {
+                            notification.style.animation = 'slideOutToRight 0.3s ease-in';
+                            setTimeout(() => notification.remove(), 300);
+                        }
+                    }, duration);
+                }
+            }
+
+            getIcon(type) {
+                const icons = {
+                    'success': 'check-circle',
+                    'danger': 'exclamation-triangle',
+                    'warning': 'exclamation-circle',
+                    'info': 'info-circle'
+                };
+                return icons[type] || 'info-circle';
+            }
+        }
+
+        const notificationManager = new NotificationManager();
+
+        // Welcome notification
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                notificationManager.show('Welcome to Admin Dashboard!', 'warning');
+            }, 1000);
+        });
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInFromRight {
+                0% {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                100% {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOutToRight {
+                0% {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

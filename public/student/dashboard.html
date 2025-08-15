@@ -1,0 +1,2689 @@
+
+<!-- Place this script just before </body> for plain HTML -->
+<script type="text/javascript">
+function saveProfile(event) {
+    event.preventDefault();
+    alert('saveProfile called');
+    var fullName = document.getElementById('profileFullName') ? document.getElementById('profileFullName').value : '';
+    var email = document.getElementById('profileEmail') ? document.getElementById('profileEmail').value : '';
+    var phone = document.getElementById('profilePhone') ? document.getElementById('profilePhone').value : '';
+    var grade = document.getElementById('profileGrade') ? document.getElementById('profileGrade').value : '';
+    var firstName = '';
+    var lastName = '';
+    if (fullName.indexOf(' ') !== -1) {
+        firstName = fullName.split(' ')[0];
+        lastName = fullName.split(' ').slice(1).join(' ');
+    } else {
+        firstName = fullName;
+    }
+    var profileData = {
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+        phone: phone,
+        grade: grade
+    };
+    console.log('Profile data to send:', profileData);
+    if (window.AuthModule && typeof window.AuthModule.updateProfile === 'function') {
+        window.AuthModule.updateProfile(profileData).then(function(result) {
+            console.log('Profile update result:', result);
+            if (result.success) {
+                alert('💾 Profile saved successfully!');
+            } else {
+                alert('❌ Failed to save profile: ' + result.message);
+            }
+        }).catch(function(err) {
+            console.error('Profile update error:', err);
+            alert('❌ Error saving profile: ' + err);
+        });
+    } else {
+        alert('❌ AuthModule not loaded!');
+    }
+}
+document.addEventListener('DOMContentLoaded', function() {
+    var form = document.getElementById('profileForm');
+    if (form) {
+        form.addEventListener('submit', saveProfile);
+    }
+});
+</script>
+<!-- Place this script just before </body> -->
+<script>
+function saveProfile(event) {
+    event.preventDefault();
+    console.log('saveProfile called');
+    document.body.insertAdjacentHTML('beforeend', '<div style="position:fixed;top:10px;right:10px;z-index:99999;background:#ff0;color:#000;padding:10px;border-radius:5px;font-weight:bold;">saveProfile called</div>');
+    var fullName = document.getElementById('profileFullName') ? document.getElementById('profileFullName').value : '';
+    var email = document.getElementById('profileEmail') ? document.getElementById('profileEmail').value : '';
+    var phone = document.getElementById('profilePhone') ? document.getElementById('profilePhone').value : '';
+    var grade = document.getElementById('profileGrade') ? document.getElementById('profileGrade').value : '';
+    var firstName = '';
+    var lastName = '';
+    if (fullName.indexOf(' ') !== -1) {
+        firstName = fullName.split(' ')[0];
+        lastName = fullName.split(' ').slice(1).join(' ');
+    } else {
+        firstName = fullName;
+    }
+    var profileData = {
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+        phone: phone,
+        grade: grade
+    };
+    console.log('Profile data to send:', profileData);
+    if (window.AuthModule && typeof window.AuthModule.updateProfile === 'function') {
+        window.AuthModule.updateProfile(profileData).then(function(result) {
+            console.log('Profile update result:', result);
+            if (result.success) {
+                alert('💾 Profile saved successfully!');
+            } else {
+                alert('❌ Failed to save profile: ' + result.message);
+            }
+        }).catch(function(err) {
+            console.error('Profile update error:', err);
+            alert('❌ Error saving profile: ' + err);
+        });
+    } else {
+        alert('❌ AuthModule not loaded!');
+    }
+}
+document.addEventListener('DOMContentLoaded', function() {
+    var form = document.getElementById('profileForm');
+    if (form) {
+        form.addEventListener('submit', saveProfile);
+    }
+});
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studen                                                                                            <td>Dr. Wilson</td>
+                                        <td>Chemistry</td>
+                                        <td>Dec 20, 2024 - 3:30 PM</td>
+                                        <td><span class="appointment-status approved">Approved</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary" onclick="viewAppointment('Dr. Wilson')">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>     <td>Prof. Johnson</td>
+                                        <td>Physics</td>
+                                        <td>Dec 18, 2024 - 10:00 AM</td>
+                                        <td><span class="appointment-status pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-danger" onclick="cancelAppointment('Prof. Johnson')">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </td>     <td>Dr. Smith</td>
+                                        <td>Mathematics</td>
+                                        <td>Dec 15, 2024 - 2:00 PM</td>
+                                        <td><span class="appointment-status approved">Approved</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary" onclick="viewAppointment('Dr. Smith')">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>rd - ST Appointments</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <style>
+        /* Appointment Status Badges */
+        .appointment-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: capitalize;
+            border: 1px solid;
+        }
+        
+        .appointment-status.approved {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .appointment-status.pending {
+            background-color: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+        
+        .appointment-status.cancelled {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .appointment-status.completed {
+            background-color: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+        
+        /* Make appointment cards more visible */
+        .appointment-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .appointment-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Table alignment and styling */
+        .table td, .table th {
+            vertical-align: middle !important;
+        }
+
+        .table th {
+            padding: 12px 8px;
+            border-bottom: 2px solid #dee2e6;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .table td {
+            padding: 10px 8px;
+        }
+        
+        .table .d-flex.align-items-center {
+            height: 100%;
+            align-items: center !important;
+        }
+        
+        .user-icon.teacher {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e9ecef;
+            border-radius: 50%;
+            flex-shrink: 0;
+            color: #495057;
+            width: 40px !important;
+            height: 40px !important;
+            font-size: 1rem !important;
+        }
+        
+        .table td span {
+            white-space: nowrap;
+            line-height: 1.5;
+        }
+        
+        /* Ensure consistent row height and alignment */
+        .table tbody tr {
+            height: 65px;
+        }
+        
+        .table tbody tr td:first-child {
+            min-width: 200px;
+        }
+        
+        .table tbody tr td:first-child .d-flex {
+            align-items: center !important;
+            height: 45px;
+        }
+        
+        .table tbody tr td:first-child span {
+            font-weight: 500;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">
+                <i class="fas fa-graduation-cap me-2 text-primary"></i>
+                ST Appointments
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="userName">
+                            <i class="fas fa-user-circle me-1"></i>
+                            <span>Student Demo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-1"></i>
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="h2 mb-2">
+                        <i class="fas fa-tachometer-alt me-2"></i>
+                        Student Dashboard
+                    </h1>
+                    <p class="mb-0">Welcome back! Manage your appointments and find teachers.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <button class="btn btn-light" onclick="refreshDashboard()">
+                        <i class="fas fa-refresh me-2"></i>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 mb-4">
+                <div class="sidebar">
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#dashboard" onclick="showSection('dashboard')">
+                            <i class="fas fa-home"></i>
+                            Dashboard
+                        </a>
+                        <a class="nav-link" href="#appointments" onclick="showSection('appointments')">
+                            <i class="fas fa-calendar-check"></i>
+                            My Appointments
+                        </a>
+                        <a class="nav-link" href="#teachers" onclick="showSection('teachers')">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            Find Teachers
+                        </a>
+                        <a class="nav-link" href="#messages" onclick="showSection('messages')">
+                            <i class="fas fa-envelope"></i>
+                            Messages
+                        </a>
+                        <a class="nav-link" href="#profile" onclick="showSection('profile')">
+                            <i class="fas fa-user-cog"></i>
+                            Profile Settings
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="col-lg-9">
+                <!-- Dashboard Overview -->
+                <div id="dashboard-section" class="dashboard-section">
+                    <!-- Quick Stats -->
+                    <div class="row mb-4">
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card text-center">
+                                <h3 class="text-primary">12</h3>
+                                <p class="text-muted mb-0">Total Appointments</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card text-center">
+                                <h3 class="text-success">3</h3>
+                                <p class="text-muted mb-0">Upcoming</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card text-center">
+                                <h3 class="text-warning">2</h3>
+                                <p class="text-muted mb-0">Pending</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card text-center">
+                                <h3 class="text-info">5</h3>
+                                <p class="text-muted mb-0">Available Teachers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Appointments -->
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-calendar-alt me-2"></i>
+                            Recent Appointments
+                        </h5>
+                        <div class="table-container">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Teacher</th>
+                                        <th>Subject</th>
+                                        <th>Date & Time</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentAppointmentsTable">
+                                    <tr data-teacher="Dr. Smith">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="user-icon teacher me-3" style="width: 40px; height: 40px; font-size: 1rem;">
+                                                    <i class="fas fa-chalkboard-teacher"></i>
+                                                </div>
+                                                <span>Dr. Smith</span>
+                                            </div>
+                                        </td>
+                                        <td>Mathematics</td>
+                                        <td>Aug 15, 2025 - 2:00 PM</td>
+                                        <td><span class="appointment-status approved">Approved</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1" onclick="viewAppointment('Dr. Smith')">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr data-teacher="Prof. Johnson">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="user-icon teacher me-3" style="width: 40px; height: 40px; font-size: 1rem;">
+                                                    <i class="fas fa-chalkboard-teacher"></i>
+                                                </div>
+                                                <span>Prof. Johnson</span>
+                                            </div>
+                                        </td>
+                                        <td>Physics</td>
+                                        <td>Aug 18, 2025 - 10:00 AM</td>
+                                        <td><span class="appointment-status pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-danger" onclick="cancelAppointment('Prof. Johnson')">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr data-teacher="Dr. Wilson">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="user-icon teacher me-3" style="width: 40px; height: 40px; font-size: 1rem;">
+                                                    <i class="fas fa-chalkboard-teacher"></i>
+                                                </div>
+                                                <span>Dr. Wilson</span>
+                                            </div>
+                                        </td>
+                                        <td>Chemistry</td>
+                                        <td>Sep 05, 2025 - 3:30 PM</td>
+                                        <td><span class="appointment-status approved">Approved</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1" onclick="viewAppointment('Dr. Wilson')">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Pending Appointment Requests (Demo Section) -->
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-clock me-2"></i>
+                            Pending Appointment Requests (Demo)
+                        </h5>
+                        <div class="table-container">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Subject</th>
+                                        <th>Requested Time</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="user-icon student me-3" style="width: 40px; height: 40px; font-size: 1rem; background: #007bff; color: white;">
+                                                    <i class="fas fa-user-graduate"></i>
+                                                </div>
+                                                <span>John Doe</span>
+                                            </div>
+                                        </td>
+                                        <td>Mathematics</td>
+                                        <td>Dec 15, 2024 - 2:00 PM</td>
+                                        <td><span class="appointment-status pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-success me-1" onclick="acceptAppointment('001', 'John Doe')">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" onclick="declineAppointment('001', 'John Doe')">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="user-icon student me-3" style="width: 40px; height: 40px; font-size: 1rem; background: #007bff; color: white;">
+                                                    <i class="fas fa-user-graduate"></i>
+                                                </div>
+                                                <span>Jane Smith</span>
+                                            </div>
+                                        </td>
+                                        <td>Mathematics</td>
+                                        <td>Dec 18, 2024 - 10:00 AM</td>
+                                        <td><span class="appointment-status pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-success me-1" onclick="acceptAppointment('002', 'Jane Smith')">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" onclick="declineAppointment('002', 'Jane Smith')">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-bolt me-2"></i>
+                            Quick Actions
+                        </h5>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <button class="btn btn-primary w-100" onclick="showSection('teachers')">
+                                    <i class="fas fa-search me-2"></i>
+                                    Find Teachers
+                                </button>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <button class="btn btn-success w-100" onclick="showSection('appointments')">
+                                    <i class="fas fa-calendar-plus me-2"></i>
+                                    Book Appointment
+                                </button>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <button class="btn btn-info w-100" onclick="showSection('messages')">
+                                    <i class="fas fa-envelope me-2"></i>
+                                    View Messages
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointments Section -->
+                <div id="appointments-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">
+                                <i class="fas fa-calendar-check me-2"></i>
+                                My Appointments
+                            </h5>
+                            <button class="btn btn-primary" onclick="showBookAppointmentModal()">
+                                <i class="fas fa-plus me-2"></i>
+                                Book New Appointment
+                            </button>
+                        </div>
+                        <p class="text-muted">Manage all your appointments here.</p>
+                        
+                        <!-- Appointment filters -->
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <select class="form-select" id="appointmentFilter" onchange="filterAppointments()">
+                                    <option value="all">All Appointments</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <span class="text-muted" id="appointmentCount">Showing 5 appointments</span>
+                            </div>
+                        </div>
+
+                        <!-- Appointments List -->
+                        <div class="appointment-card" data-teacher="Dr. Smith" data-status="approved">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-icon teacher me-2" style="width: 50px; height: 50px;">
+                                            <i class="fas fa-chalkboard-teacher"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">Dr. Smith</h6>
+                                            <small class="text-muted">Mathematics</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div>
+                                        <i class="fas fa-calendar me-1 text-muted"></i>
+                                        <small>Aug 15, 2025</small>
+                                    </div>
+                                    <div>
+                                        <i class="fas fa-clock me-1 text-muted"></i>
+                                        <small>2:00 PM - 3:00 PM</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="appointment-status approved">Approved</span>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <button class="btn btn-sm btn-outline-primary me-1" onclick="viewAppointment('Dr. Smith')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info me-1" onclick="messageTeacher('Dr. Smith')">
+                                        <i class="fas fa-comment"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="cancelAppointment('Dr. Smith')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="appointment-card" data-teacher="Dr. Wilson" data-status="approved">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-icon teacher me-2" style="width: 50px; height: 50px;">
+                                            <i class="fas fa-chalkboard-teacher"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">Dr. Wilson</h6>
+                                            <small class="text-muted">Chemistry</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div>
+                                        <i class="fas fa-calendar me-1 text-muted"></i>
+                                        <small>Sep 05, 2025</small>
+                                    </div>
+                                    <div>
+                                        <i class="fas fa-clock me-1 text-muted"></i>
+                                        <small>3:30 PM - 4:30 PM</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="appointment-status approved">Approved</span>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <button class="btn btn-sm btn-outline-primary me-1" onclick="viewAppointment('Dr. Wilson')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info me-1" onclick="messageTeacher('Dr. Wilson')">
+                                        <i class="fas fa-comment"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="cancelAppointment('Dr. Wilson')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="appointment-card" data-teacher="Prof. Johnson" data-status="pending">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-icon teacher me-2" style="width: 50px; height: 50px;">
+                                            <i class="fas fa-chalkboard-teacher"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">Prof. Johnson</h6>
+                                            <small class="text-muted">Physics</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div>
+                                        <i class="fas fa-calendar me-1 text-muted"></i>
+                                        <small>Aug 18, 2025</small>
+                                    </div>
+                                    <div>
+                                        <i class="fas fa-clock me-1 text-muted"></i>
+                                        <small>10:00 AM - 11:00 AM</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="appointment-status pending">Pending</span>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <button class="btn btn-sm btn-outline-primary me-1" onclick="viewAppointment('Prof. Johnson')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info me-1" onclick="messageTeacher('Prof. Johnson')">
+                                        <i class="fas fa-comment"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="cancelAppointment('Prof. Johnson')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="appointment-card" data-teacher="Ms. Davis" data-status="completed">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-icon teacher me-2" style="width: 50px; height: 50px;">
+                                            <i class="fas fa-chalkboard-teacher"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">Ms. Davis</h6>
+                                            <small class="text-muted">English</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div>
+                                        <i class="fas fa-calendar me-1 text-muted"></i>
+                                        <small>Jul 20, 2025</small>
+                                    </div>
+                                    <div>
+                                        <i class="fas fa-clock me-1 text-muted"></i>
+                                        <small>11:00 AM - 12:00 PM</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="appointment-status completed">Completed</span>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <button class="btn btn-sm btn-outline-primary me-1" onclick="viewAppointment('Ms. Davis')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info me-1" onclick="messageTeacher('Ms. Davis')">
+                                        <i class="fas fa-comment"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" disabled>
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="appointment-card" data-teacher="Dr. Brown" data-status="cancelled">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-icon teacher me-2" style="width: 50px; height: 50px;">
+                                            <i class="fas fa-chalkboard-teacher"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">Dr. Brown</h6>
+                                            <small class="text-muted">Mathematics</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div>
+                                        <i class="fas fa-calendar me-1 text-muted"></i>
+                                        <small>Jul 25, 2025</small>
+                                    </div>
+                                    <div>
+                                        <i class="fas fa-clock me-1 text-muted"></i>
+                                        <small>1:00 PM - 2:00 PM</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="appointment-status cancelled">Cancelled</span>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <button class="btn btn-sm btn-outline-primary me-1" onclick="viewAppointment('Dr. Brown')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info me-1" onclick="messageTeacher('Dr. Brown')">
+                                        <i class="fas fa-comment"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" disabled>
+                                        <i class="fas fa-ban"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teachers Section -->
+                <div id="teachers-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-chalkboard-teacher me-2"></i>
+                            Find Teachers
+                        </h5>
+                        
+                        <!-- Search and Filter -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" id="teacherSearch" placeholder="Search teachers by name or subject...">
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="subjectFilter">
+                                    <option>All Subjects</option>
+                                    <option>Mathematics</option>
+                                    <option>Physics</option>
+                                    <option>Chemistry</option>
+                                    <option>English</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-primary w-100" onclick="searchTeachers()">
+                                    <i class="fas fa-search me-2"></i>Search
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search Results Info -->
+                        <div id="searchResultsInfo" class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-muted" id="resultsCount">Showing 6 teachers</span>
+                                <button class="btn btn-sm btn-outline-secondary d-none" id="clearSearchBtn" onclick="clearSearch()">
+                                    <i class="fas fa-times me-1"></i>Clear Search
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Teachers Grid -->
+                        <div class="row" id="teachersGrid">
+                            <div class="col-md-6 mb-3 teacher-card" data-name="Dr. Smith" data-subject="Mathematics">
+                                <div class="user-type-card">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="user-icon teacher me-3">
+                                            <i class="fas fa-chalkboard-teacher"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-1">Dr. Smith</h5>
+                                            <p class="text-muted mb-0">Mathematics Teacher</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mb-3">Experienced mathematics teacher with 10+ years of teaching experience.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-success">Available</span>
+                                        <button class="btn btn-primary btn-sm" onclick="bookAppointment('Dr. Smith', 'Mathematics')">
+                                            <i class="fas fa-calendar-plus me-1"></i>Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3 teacher-card" data-name="Prof. Johnson" data-subject="Physics">
+                                <div class="user-type-card">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="user-icon teacher me-3">
+                                            <i class="fas fa-chalkboard-teacher"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-1">Prof. Johnson</h5>
+                                            <p class="text-muted mb-0">Physics Teacher</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mb-3">Physics expert specializing in advanced concepts and exam preparation.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-warning">Busy</span>
+                                        <button class="btn btn-outline-primary btn-sm" onclick="viewTeacher('Prof. Johnson', 'Physics')">
+                                            <i class="fas fa-eye me-1"></i>View
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3 teacher-card" data-name="Dr. Wilson" data-subject="Chemistry">
+                                <div class="user-type-card">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="user-icon teacher me-3">
+                                            <i class="fas fa-chalkboard-teacher"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-1">Dr. Wilson</h5>
+                                            <p class="text-muted mb-0">Chemistry Teacher</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mb-3">Chemistry specialist with expertise in organic and inorganic chemistry.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-success">Available</span>
+                                        <button class="btn btn-primary btn-sm" onclick="bookAppointment('Dr. Wilson', 'Chemistry')">
+                                            <i class="fas fa-calendar-plus me-1"></i>Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3 teacher-card" data-name="Ms. Davis" data-subject="English">
+                                <div class="user-type-card">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="user-icon teacher me-3">
+                                            <i class="fas fa-chalkboard-teacher"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-1">Ms. Davis</h5>
+                                            <p class="text-muted mb-0">English Teacher</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mb-3">English literature and grammar expert with focus on creative writing.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-success">Available</span>
+                                        <button class="btn btn-primary btn-sm" onclick="bookAppointment('Ms. Davis', 'English')">
+                                            <i class="fas fa-calendar-plus me-1"></i>Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3 teacher-card" data-name="Dr. Brown" data-subject="Mathematics">
+                                <div class="user-type-card">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="user-icon teacher me-3">
+                                            <i class="fas fa-chalkboard-teacher"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-1">Dr. Brown</h5>
+                                            <p class="text-muted mb-0">Advanced Mathematics</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mb-3">Calculus and algebra specialist with research background in pure mathematics.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-warning">Busy</span>
+                                        <button class="btn btn-outline-primary btn-sm" onclick="viewTeacher('Dr. Brown', 'Mathematics')">
+                                            <i class="fas fa-eye me-1"></i>View
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3 teacher-card" data-name="Prof. Lee" data-subject="Physics">
+                                <div class="user-type-card">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="user-icon teacher me-3">
+                                            <i class="fas fa-chalkboard-teacher"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-1">Prof. Lee</h5>
+                                            <p class="text-muted mb-0">Quantum Physics</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mb-3">Quantum mechanics and theoretical physics expert with PhD from MIT.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-success">Available</span>
+                                        <button class="btn btn-primary btn-sm" onclick="bookAppointment('Prof. Lee', 'Physics')">
+                                            <i class="fas fa-calendar-plus me-1"></i>Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- No Results Message -->
+                        <div id="noResults" class="text-center py-5 d-none">
+                            <i class="fas fa-search text-muted" style="font-size: 3rem;"></i>
+                            <h5 class="mt-3 text-muted">No teachers found</h5>
+                            <p class="text-muted">Try adjusting your search criteria or browse all teachers.</p>
+                            <button class="btn btn-outline-primary" onclick="clearSearch()">
+                                <i class="fas fa-refresh me-2"></i>Show All Teachers
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Section -->
+                <div id="messages-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-envelope me-2"></i>
+                            Messages
+                        </h5>
+                        
+                        <div class="message-card">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="mb-0">Dr. Smith</h6>
+                                <small class="text-muted">2 hours ago</small>
+                            </div>
+                            <p class="mb-2">Your appointment for tomorrow has been confirmed. Please bring your textbook.</p>
+                            <button class="btn btn-sm btn-outline-primary" onclick="messageTeacher('Dr. Smith')">Reply</button>
+                        </div>
+
+                        <div class="message-card unread">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="mb-0">Prof. Johnson</h6>
+                                <small class="text-muted">1 day ago</small>
+                            </div>
+                            <p class="mb-2">I've rescheduled our meeting to Friday at 3 PM. Let me know if this works for you.</p>
+                            <button class="btn btn-sm btn-outline-primary" onclick="messageTeacher('Prof. Johnson')">Reply</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Section -->
+                <div id="profile-section" class="dashboard-section d-none">
+                    <div class="dashboard-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-user-cog me-2"></i>
+                            Profile Settings
+                        </h5>
+                        
+                        <form id="profileForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <label for="profileFullName">Full Name</label>
+                                    <input type="text" class="form-control" id="profileFullName" value="Student Demo" placeholder="Enter your full name" autocomplete="name" title="Full Name" aria-label="Full Name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email</label>
+                                    <label for="profileEmail">Email</label>
+                                    <input type="email" class="form-control" id="profileEmail" value="student@demo.com" readonly placeholder="Enter your email" autocomplete="email" title="Email" aria-label="Email">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone</label>
+                                    <label for="profilePhone">Phone</label>
+                                    <input type="tel" class="form-control" id="profilePhone" value="+1234567890" placeholder="Enter your phone number" autocomplete="tel" title="Phone" aria-label="Phone">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Grade/Class</label>
+                                    <label for="profileGrade">Grade</label>
+                                    <select class="form-select" id="profileGrade" title="Select your grade" aria-label="Grade" autocomplete="grade">
+                                        <option>Grade 12</option>
+                                        <option>Grade 11</option>
+                                        <option>Grade 10</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="saveProfileBtn" title="Save profile changes" aria-label="Save profile changes">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" style="position: fixed; top: 20px; right: 20px; z-index: 9999;"></div>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-calendar-plus me-2"></i>Book Appointment
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookingForm">
+                        <div class="mb-3">
+                            <label class="form-label">Teacher</label>
+                            <input type="text" class="form-control" id="modalTeacherName" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-control" id="modalSubject" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" class="form-control" id="appointmentDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Time</label>
+                            <select class="form-select" id="appointmentTime" required>
+                                <option value="">Select time</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message (Optional)</label>
+                            <textarea class="form-control" id="appointmentMessage" rows="3" placeholder="Let the teacher know what you'd like to discuss..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="submitBooking()">
+                        <i class="fas fa-paper-plane me-2"></i>Send Request
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Profile Modal -->
+    <div class="modal fade" id="teacherProfileModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-user me-2"></i>Teacher Profile
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <div class="user-icon teacher mx-auto mb-3" style="width: 100px; height: 100px; font-size: 3rem;">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="rating mb-3">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <span class="ms-2">4.8/5</span>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h4 id="profileTeacherName">Teacher Name</h4>
+                            <p class="text-muted mb-3" id="profileSubject">Subject</p>
+                            
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <strong>Experience:</strong><br>
+                                    <span id="profileExperience">10+ years</span>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Students:</strong><br>
+                                    <span id="profileStudents">200+ students</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <strong>Available Hours:</strong><br>
+                                <span id="profileHours">Weekdays 9 AM - 5 PM</span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <strong>Contact:</strong><br>
+                                <span id="profileEmail">teacher@school.edu</span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <strong>Specializations:</strong>
+                                <ul id="profileSpecializations" class="mt-2">
+                                    <li>Advanced Mathematics</li>
+                                    <li>Exam Preparation</li>
+                                    <li>One-on-One Tutoring</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="bookTeacherFromProfile()">
+                        <i class="fas fa-calendar-plus me-2"></i>Book Appointment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Details Modal -->
+    <div class="modal fade" id="appointmentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-calendar-check me-2"></i>Appointment Details
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="appointment-details">
+                        <div class="mb-3">
+                            <strong>Teacher:</strong><br>
+                            <span id="apptTeacherName">Teacher Name</span>
+                        </div>
+                        <div class="mb-3">
+                            <strong>Subject:</strong><br>
+                            <span id="apptSubject">Subject</span>
+                        </div>
+                        <div class="mb-3">
+                            <strong>Date & Time:</strong><br>
+                            <span id="apptDateTime">Date & Time</span>
+                        </div>
+                        <div class="mb-3">
+                            <strong>Status:</strong><br>
+                            <span id="apptStatus" class="appointment-status">Status</span>
+                        </div>
+                        <div class="mb-3">
+                            <strong>Location:</strong><br>
+                            <span id="apptLocation">Room 101</span>
+                        </div>
+                        <div class="mb-3">
+                            <strong>Meeting Link:</strong><br>
+                            <a href="#" id="apptMeetingLink" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-video me-2"></i>Join Meeting
+                            </a>
+                        </div>
+                        <div class="mb-3">
+                            <strong>Notes:</strong><br>
+                            <span id="apptNotes">Please be prepared with your questions and materials.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-warning" onclick="rescheduleAppointment()">
+                        <i class="fas fa-clock me-2"></i>Reschedule
+                    </button>
+                    <button type="button" class="btn btn-danger" onclick="cancelAppointment()">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal fade" id="confirmationModal" tabindex="-1">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-exclamation-triangle me-2 text-warning"></i>Confirm Action
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="confirmationMessage">Are you sure you want to proceed?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirmActionBtn" onclick="executeConfirmedAction()">
+                        <i class="fas fa-check me-2"></i>Confirm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Teacher Modal -->
+    <div class="modal fade" id="messageModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-envelope me-2"></i>Send Message
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="messageForm">
+                        <div class="mb-3">
+                            <label class="form-label">To:</label>
+                            <input type="text" class="form-control" id="messageTeacherName" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Subject:</label>
+                            <input type="text" class="form-control" id="messageSubject" placeholder="Enter message subject">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message:</label>
+                            <textarea class="form-control" id="messageText" rows="5" placeholder="Type your message here..." required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Test if JavaScript is working
+        console.log('JavaScript is loading...');
+        
+        // Navigation functionality
+        function showSection(sectionName) {
+            console.log('showSection called with:', sectionName);
+            // Hide all sections
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.add('d-none');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.remove('d-none');
+            
+            // Update active nav link
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+        }
+
+        // Logout functionality
+        function logout() {
+            console.log('logout called');
+            if (confirm('Are you sure you want to logout?')) {
+                alert('Logged out successfully!');
+                // You can add actual logout logic here
+            }
+        }
+
+        // Refresh dashboard
+        function refreshDashboard() {
+            console.log('refreshDashboard called');
+            location.reload();
+        }
+
+        // Filter Appointments function - GLOBAL SCOPE
+        function filterAppointments() {
+            console.log('filterAppointments called');
+            const filterValue = document.getElementById('appointmentFilter')?.value || 'all';
+            const cards = document.querySelectorAll('.appointment-card[data-status]');
+            const countElement = document.getElementById('appointmentCount');
+            
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const status = card.getAttribute('data-status');
+                if (filterValue === 'all' || status === filterValue) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            if (countElement) {
+                countElement.textContent = `Showing ${visibleCount} appointment${visibleCount !== 1 ? 's' : ''}`;
+            }
+            
+            console.log(`Filtered appointments: ${visibleCount} visible`);
+        }
+
+        // View Appointment function - GLOBAL SCOPE  
+        function viewAppointment(teacherName) {
+            console.log('viewAppointment called with:', teacherName);
+            alert(`📅 Viewing appointment details for ${teacherName}\n\nAppointment Status: Confirmed\nDate: August 2025\nTime: As scheduled`);
+        }
+
+        // Cancel Appointment function - GLOBAL SCOPE
+        function cancelAppointment(teacherName) {
+            console.log('cancelAppointment called with:', teacherName);
+            if (confirm(`❌ Are you sure you want to cancel your appointment with ${teacherName}?`)) {
+                alert(`✅ Appointment with ${teacherName} has been cancelled successfully!`);
+                // You can add actual cancellation logic here
+            }
+        }
+
+        // Message Teacher function - GLOBAL SCOPE
+        function messageTeacher(teacherName) {
+            console.log('messageTeacher called with:', teacherName);
+            alert(`💬 Opening message window for ${teacherName}\n\nThis will open the messaging interface.`);
+        }
+
+        // Book Appointment function - GLOBAL SCOPE
+        function bookAppointment(teacherName, subject) {
+            console.log('bookAppointment called with:', teacherName, subject);
+            alert(`📚 Booking appointment with ${teacherName}\nSubject: ${subject}\n\nThis will open the booking form.`);
+        }
+
+        // View Teacher function - GLOBAL SCOPE
+        function viewTeacher(teacherName, subject) {
+            console.log('viewTeacher called with:', teacherName, subject);
+            alert(`👩‍🏫 Viewing ${teacherName}'s profile\nSubject: ${subject}\n\nExperience: 10+ years\nRating: 4.8/5`);
+        }
+
+        // Show Book Appointment Modal - GLOBAL SCOPE
+        function showBookAppointmentModal() {
+            console.log('showBookAppointmentModal called');
+            alert('📅 Opening appointment booking form...\n\nThis will show the booking modal.');
+        }
+
+        // Submit Booking function - GLOBAL SCOPE
+        function submitBooking() {
+            console.log('submitBooking called');
+            alert('✅ Appointment request submitted successfully!\n\nYou will receive a confirmation email.');
+        }
+
+        // Search Teachers function
+        function searchTeachers() {
+            console.log('searchTeachers called');
+            alert('🔍 Searching for teachers...\n\nThis will filter the teacher list.');
+        }
+
+        // Clear Search function
+        function clearSearch() {
+            console.log('clearSearch called');
+            alert('🔄 Search cleared. Showing all teachers.');
+        }
+
+        // Save Profile function
+        function saveProfile(event) {
+            event.preventDefault();
+            console.log('saveProfile called');
+            document.body.insertAdjacentHTML('beforeend', '<div style="position:fixed;top:10px;right:10px;z-index:99999;background:#ff0;color:#000;padding:10px;border-radius:5px;font-weight:bold;">saveProfile called</div>');
+            const fullName = document.getElementById('profileFullName')?.value || '';
+            const email = document.getElementById('profileEmail')?.value || '';
+            const phone = document.getElementById('profilePhone')?.value || '';
+            const grade = document.getElementById('profileGrade')?.value || '';
+            let firstName = '';
+            let lastName = '';
+            if (fullName.includes(' ')) {
+                firstName = fullName.split(' ')[0];
+                lastName = fullName.split(' ').slice(1).join(' ');
+            } else {
+                firstName = fullName;
+            }
+            const profileData = {
+                firstName,
+                lastName,
+                email,
+                phone,
+                grade
+            };
+            console.log('Profile data to send:', profileData);
+            AuthModule.updateProfile(profileData).then(result => {
+                console.log('Profile update result:', result);
+                if (result.success) {
+                    alert('💾 Profile saved successfully!');
+                } else {
+                    alert('❌ Failed to save profile: ' + result.message);
+                }
+            }).catch(err => {
+                console.error('Profile update error:', err);
+                alert('❌ Error saving profile: ' + err);
+            });
+        }
+
+        // Ensure global availability and always run on submit
+        window.saveProfile = saveProfile;
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('profileForm');
+            if (form) {
+                form.addEventListener('submit', saveProfile);
+            }
+        });
+
+        // Accept Appointment function - GLOBAL SCOPE
+        function acceptAppointment(appointmentId, studentName) {
+            console.log('acceptAppointment called with:', appointmentId, studentName);
+            if (confirm(`✅ Accept appointment request from ${studentName}?`)) {
+                alert(`✅ Appointment with ${studentName} has been ACCEPTED!\n\nThe student will be notified.`);
+                // Here you would typically update the appointment status in the database
+                // For demo purposes, we'll just show the success message
+                
+                // You can add code here to:
+                // 1. Update the UI to show "Approved" status
+                // 2. Send notification to student
+                // 3. Update database
+            }
+        }
+
+        // Decline Appointment function - GLOBAL SCOPE  
+        function declineAppointment(appointmentId, studentName) {
+            console.log('declineAppointment called with:', appointmentId, studentName);
+            const reason = prompt(`❌ Decline appointment request from ${studentName}?\n\nPlease provide a reason (optional):`);
+            
+            if (reason !== null) { // User didn't cancel the prompt
+                alert(`❌ Appointment with ${studentName} has been DECLINED!\n\nReason: ${reason || 'No reason provided'}\n\nThe student will be notified.`);
+                // Here you would typically update the appointment status in the database
+                
+                // You can add code here to:
+                // 1. Update the UI to show "Declined" status  
+                // 2. Send notification to student with reason
+                // 3. Update database
+            }
+        }
+
+        // Approve Appointment function (alias for accept)
+        function approveAppointment(appointmentId, studentName) {
+            acceptAppointment(appointmentId, studentName);
+        }
+
+        // Reject Appointment function (alias for decline)
+        function rejectAppointment(appointmentId, studentName) {
+            declineAppointment(appointmentId, studentName);
+        }
+
+        // Make sure all functions are available immediately when DOM loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded - All functions ready!');
+            
+            // Test that functions exist
+            console.log('Function check:', {
+                viewAppointment: typeof viewAppointment,
+                cancelAppointment: typeof cancelAppointment,
+                filterAppointments: typeof filterAppointments,
+                messageTeacher: typeof messageTeacher,
+                bookAppointment: typeof bookAppointment,
+                showSection: typeof showSection
+            });
+            
+            // Make functions globally available
+            window.viewAppointment = viewAppointment;
+            window.cancelAppointment = cancelAppointment;
+            window.filterAppointments = filterAppointments;
+            window.messageTeacher = messageTeacher;
+            window.bookAppointment = bookAppointment;
+            window.viewTeacher = viewTeacher;
+            window.showSection = showSection;
+            window.logout = logout;
+            window.refreshDashboard = refreshDashboard;
+            window.showBookAppointmentModal = showBookAppointmentModal;
+            window.submitBooking = submitBooking;
+            window.searchTeachers = searchTeachers;
+            window.clearSearch = clearSearch;
+            window.saveProfile = saveProfile;
+            window.acceptAppointment = acceptAppointment;
+            window.declineAppointment = declineAppointment;
+            window.approveAppointment = approveAppointment;
+            window.rejectAppointment = rejectAppointment;
+            
+            console.log('✅ All functions are now globally available!');
+        });
+        // Navigation functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.add('d-none');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.remove('d-none');
+            
+            // Update active nav link
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Logout functionality
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '../login.html';
+        }
+
+        // Refresh dashboard
+        function refreshDashboard() {
+            location.reload();
+        }
+
+        // Book Appointment function - GLOBAL SCOPE
+        function bookAppointment(teacherName, subject) {
+            console.log('bookAppointment called with:', teacherName, subject);
+            
+            try {
+                // Check if notificationManager exists
+                if (typeof notificationManager !== 'undefined') {
+                    notificationManager.show(`Opening booking form for ${teacherName}...`, 'info');
+                }
+            } catch (e) {
+                console.error('Notification error:', e);
+            }
+            
+            try {
+                // Fill modal with teacher details
+                const teacherNameInput = document.getElementById('modalTeacherName');
+                const subjectInput = document.getElementById('modalSubject');
+                
+                if (teacherNameInput && subjectInput) {
+                    teacherNameInput.value = teacherName;
+                    subjectInput.value = subject;
+                }
+                
+                // Set minimum date to tomorrow
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                const dateInput = document.getElementById('appointmentDate');
+                if (dateInput) {
+                    dateInput.min = tomorrow.toISOString().split('T')[0];
+                }
+                
+                // Show modal
+                const modalElement = document.getElementById('bookingModal');
+                if (modalElement && typeof bootstrap !== 'undefined') {
+                    const modal = new bootstrap.Modal(modalElement);
+                    modal.show();
+                } else {
+                    if (typeof notificationManager !== 'undefined') {
+                        notificationManager.show('Unable to open booking form. Please try again.', 'danger');
+                    }
+                }
+            } catch (error) {
+                console.error('Error in bookAppointment:', error);
+                if (typeof notificationManager !== 'undefined') {
+                    notificationManager.show('Error opening booking form. Please try again.', 'danger');
+                }
+            }
+        }
+
+        // View Teacher function - GLOBAL SCOPE
+        function viewTeacher(teacherName, subject) {
+            console.log('viewTeacher called with:', teacherName, subject);
+            
+            try {
+                // Check if notificationManager exists
+                if (typeof notificationManager !== 'undefined') {
+                    notificationManager.show(`Loading ${teacherName}'s profile...`, 'info');
+                }
+            } catch (e) {
+                console.error('Notification error:', e);
+            }
+            
+            try {
+                // Update modal content
+                const profileName = document.getElementById('profileTeacherName');
+                const profileSubject = document.getElementById('profileSubject');
+                const profileEmail = document.getElementById('profileEmail');
+                
+                if (profileName && profileSubject && profileEmail) {
+                    profileName.textContent = teacherName;
+                    profileSubject.textContent = subject + ' Teacher';
+                    profileEmail.textContent = teacherName.toLowerCase().replace(' ', '.') + '@school.edu';
+                }
+                
+                // Set specializations based on subject
+                const specializations = {
+                    'Mathematics': ['Advanced Mathematics', 'Calculus', 'Algebra', 'Exam Preparation'],
+                    'Physics': ['Quantum Physics', 'Mechanics', 'Thermodynamics', 'Lab Experiments'],
+                    'Chemistry': ['Organic Chemistry', 'Inorganic Chemistry', 'Lab Work', 'Research Methods'],
+                    'English': ['Literature', 'Writing Skills', 'Grammar', 'Public Speaking'],
+                    'Advanced Mathematics': ['Linear Algebra', 'Differential Equations', 'Statistics', 'Research']
+                };
+                
+                const specs = specializations[subject] || ['Subject Expertise', 'Exam Preparation', 'One-on-One Tutoring'];
+                const specsElement = document.getElementById('profileSpecializations');
+                if (specsElement) {
+                    specsElement.innerHTML = specs.map(spec => `<li>${spec}</li>`).join('');
+                }
+                
+                // Show modal
+                setTimeout(() => {
+                    const modalElement = document.getElementById('teacherProfileModal');
+                    if (modalElement && typeof bootstrap !== 'undefined') {
+                        const modal = new bootstrap.Modal(modalElement);
+                        modal.show();
+                    } else {
+                        if (typeof notificationManager !== 'undefined') {
+                            notificationManager.show('Unable to load teacher profile. Please try again.', 'danger');
+                        }
+                    }
+                }, 500);
+            } catch (error) {
+                console.error('Error in viewTeacher:', error);
+                if (typeof notificationManager !== 'undefined') {
+                    notificationManager.show('Error loading teacher profile. Please try again.', 'danger');
+                }
+            }
+        }
+
+        // Show Book Appointment Modal - GLOBAL SCOPE
+        function showBookAppointmentModal() {
+            showSection('teachers');
+            if (typeof notificationManager !== 'undefined') {
+                notificationManager.show('Please select a teacher from the list below to book an appointment.', 'info');
+            }
+        }
+
+        // Submit Booking function - GLOBAL SCOPE
+        function submitBooking() {
+            console.log('submitBooking called');
+            
+            try {
+                const form = document.getElementById('bookingForm');
+                const teacherName = document.getElementById('modalTeacherName').value;
+                const subject = document.getElementById('modalSubject').value;
+                const date = document.getElementById('appointmentDate').value;
+                const time = document.getElementById('appointmentTime').value;
+                const message = document.getElementById('appointmentMessage').value;
+                
+                console.log('Form data:', { teacherName, subject, date, time, message });
+                
+                if (!date || !time) {
+                    if (typeof notificationManager !== 'undefined') {
+                        notificationManager.show('Please select both date and time.', 'warning');
+                    }
+                    return;
+                }
+                
+                // Close modal
+                const modalElement = document.getElementById('bookingModal');
+                if (modalElement && typeof bootstrap !== 'undefined') {
+                    const modal = bootstrap.Modal.getInstance(modalElement);
+                    if (modal) {
+                        modal.hide();
+                    }
+                }
+                
+                // Show confirmation
+                if (typeof notificationManager !== 'undefined') {
+                    notificationManager.show('Sending appointment request...', 'info');
+                }
+                
+                setTimeout(() => {
+                    if (typeof notificationManager !== 'undefined') {
+                        notificationManager.show(`Appointment request sent to ${teacherName}!`, 'success');
+                    }
+                    
+                    // Add the new appointment to the UI
+                    addNewAppointmentToUI(teacherName, subject, date, time);
+                    
+                    // Clear form
+                    if (form) {
+                        form.reset();
+                    }
+                    
+                    // Update dashboard stats
+                    setTimeout(() => {
+                        if (typeof updateDashboardStats === 'function') {
+                            updateDashboardStats();
+                        }
+                    }, 1000);
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Error in submitBooking:', error);
+                if (typeof notificationManager !== 'undefined') {
+                    notificationManager.show('Error submitting booking. Please try again.', 'danger');
+                }
+            }
+        }
+
+        // Add new appointment to UI
+        function addNewAppointmentToUI(teacherName, subject, date, time) {
+            console.log('Adding new appointment to UI:', { teacherName, subject, date, time });
+            
+            // Format the date and time for display
+            const appointmentDate = new Date(date);
+            const formattedDate = appointmentDate.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+            
+            // Convert time to 12-hour format
+            const timeObj = new Date(`2000-01-01T${time}:00`);
+            const formattedTime = timeObj.toLocaleTimeString('en-US', { 
+                hour: 'numeric', 
+                minute: '2-digit', 
+                hour12: true 
+            });
+            
+            const displayDateTime = `${formattedDate} - ${formattedTime}`;
+            
+            // Add to Recent Appointments table
+            const tableBody = document.getElementById('recentAppointmentsTable');
+            if (tableBody) {
+                const newRow = document.createElement('tr');
+                newRow.setAttribute('data-teacher', teacherName);
+                newRow.innerHTML = `
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="user-icon teacher me-2" style="width: 40px; height: 40px; font-size: 1rem;">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <span>${teacherName}</span>
+                        </div>
+                    </td>
+                    <td>${subject}</td>
+                    <td>${displayDateTime}</td>
+                    <td><span class="appointment-status pending">Pending</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-danger" onclick="cancelAppointment('${teacherName}')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(newRow);
+            }
+            
+            // Add to My Appointments section
+            const appointmentsSection = document.querySelector('#appointments-section .dashboard-card');
+            if (appointmentsSection) {
+                // Remove "No Appointments" message if it exists
+                const noAppointmentsMessage = document.getElementById('noAppointmentsMessage');
+                if (noAppointmentsMessage) {
+                    noAppointmentsMessage.remove();
+                }
+                
+                const newAppointmentCard = document.createElement('div');
+                newAppointmentCard.className = 'appointment-card';
+                newAppointmentCard.setAttribute('data-teacher', teacherName);
+                newAppointmentCard.innerHTML = `
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <div class="user-icon teacher me-2" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">${teacherName}</h6>
+                                    <small class="text-muted">${subject}</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div>
+                                <i class="fas fa-calendar me-1 text-muted"></i>
+                                <small>${formattedDate}</small>
+                            </div>
+                            <div>
+                                <i class="fas fa-clock me-1 text-muted"></i>
+                                <small>${formattedTime}</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <span class="appointment-status pending">Pending</span>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <button class="btn btn-sm btn-outline-primary me-1" onclick="viewAppointment('${teacherName}')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-info me-1" onclick="messageTeacher('${teacherName}')">
+                                <i class="fas fa-comment"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="cancelAppointment('${teacherName}')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                // Find the last appointment card and insert after it
+                const existingCards = appointmentsSection.querySelectorAll('.appointment-card');
+                if (existingCards.length > 0) {
+                    const lastCard = existingCards[existingCards.length - 1];
+                    lastCard.insertAdjacentElement('afterend', newAppointmentCard);
+                } else {
+                    // Insert after the filter section
+                    const filterSection = appointmentsSection.querySelector('.row.mb-3');
+                    if (filterSection) {
+                        filterSection.insertAdjacentElement('afterend', newAppointmentCard);
+                    }
+                }
+            }
+            
+            console.log('New appointment added to UI successfully');
+        }
+
+        // Book teacher from profile modal - GLOBAL SCOPE
+        function bookTeacherFromProfile() {
+            console.log('bookTeacherFromProfile called');
+            
+            try {
+                const teacherNameElement = document.getElementById('profileTeacherName');
+                const subjectElement = document.getElementById('profileSubject');
+                
+                if (!teacherNameElement || !subjectElement) {
+                    if (typeof notificationManager !== 'undefined') {
+                        notificationManager.show('Profile information not found. Please try again.', 'warning');
+                    }
+                    return;
+                }
+                
+                const teacherName = teacherNameElement.textContent;
+                const subject = subjectElement.textContent.replace(' Teacher', '');
+                
+                console.log('Booking from profile for:', teacherName, subject);
+                
+                // Close profile modal
+                const profileModalElement = document.getElementById('teacherProfileModal');
+                if (profileModalElement && typeof bootstrap !== 'undefined') {
+                    const profileModal = bootstrap.Modal.getInstance(profileModalElement);
+                    if (profileModal) {
+                        profileModal.hide();
+                    }
+                }
+                
+                // Open booking modal with teacher details
+                setTimeout(() => {
+                    bookAppointment(teacherName, subject);
+                }, 300);
+                
+            } catch (error) {
+                console.error('Error in bookTeacherFromProfile:', error);
+                if (typeof notificationManager !== 'undefined') {
+                    notificationManager.show('Error booking appointment. Please try again.', 'danger');
+                }
+            }
+        }
+
+        // Notification System
+        class NotificationManager {
+            constructor() {
+                this.container = document.getElementById('notificationContainer');
+            }
+
+            show(message, type = 'info', duration = 4000) {
+                const notification = document.createElement('div');
+                notification.className = `alert alert-${type} notification-glass`;
+                notification.style.cssText = `
+                    background: rgba(255, 255, 255, 0.95);
+                    backdrop-filter: blur(20px);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    border-radius: 15px;
+                    padding: 15px 20px;
+                    margin-bottom: 10px;
+                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+                    animation: slideInFromRight 0.3s ease-out;
+                    min-width: 300px;
+                `;
+
+                notification.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-${this.getIcon(type)} me-2"></i>
+                        <span>${message}</span>
+                        <button type="button" class="btn-close ms-auto" onclick="this.parentElement.parentElement.remove()"></button>
+                    </div>
+                `;
+
+                this.container.appendChild(notification);
+
+                if (duration > 0) {
+                    setTimeout(() => {
+                        if (notification.parentElement) {
+                            notification.style.animation = 'slideOutToRight 0.3s ease-in';
+                            setTimeout(() => notification.remove(), 300);
+                        }
+                    }, duration);
+                }
+            }
+
+            getIcon(type) {
+                const icons = {
+                    'success': 'check-circle',
+                    'danger': 'exclamation-triangle',
+                    'warning': 'exclamation-circle',
+                    'info': 'info-circle'
+                };
+                return icons[type] || 'info-circle';
+            }
+        }
+
+        const notificationManager = new NotificationManager();
+
+        // Search Teachers function
+        function searchTeachers() {
+            const searchInput = document.getElementById('teacherSearch');
+            const subjectSelect = document.getElementById('subjectFilter');
+            
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const selectedSubject = subjectSelect.value;
+            
+            // Get all teacher cards
+            const teacherCards = document.querySelectorAll('.teacher-card');
+            const noResults = document.getElementById('noResults');
+            const resultsCount = document.getElementById('resultsCount');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            let visibleCount = 0;
+            
+            // Show clear button if there's a search term or filter
+            if (searchTerm || (selectedSubject && selectedSubject !== 'All Subjects')) {
+                clearSearchBtn.classList.remove('d-none');
+            } else {
+                clearSearchBtn.classList.add('d-none');
+            }
+            
+            // Filter teachers
+            teacherCards.forEach(card => {
+                const teacherName = card.getAttribute('data-name').toLowerCase();
+                const teacherSubject = card.getAttribute('data-subject');
+                
+                let matchesSearch = true;
+                let matchesSubject = true;
+                
+                // Check search term (name or subject)
+                if (searchTerm) {
+                    matchesSearch = teacherName.includes(searchTerm) || 
+                                   teacherSubject.toLowerCase().includes(searchTerm);
+                }
+                
+                // Check subject filter
+                if (selectedSubject && selectedSubject !== 'All Subjects') {
+                    matchesSubject = teacherSubject === selectedSubject;
+                }
+                
+                // Show/hide card based on filters
+                if (matchesSearch && matchesSubject) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Update results counter
+            if (visibleCount === 0) {
+                resultsCount.textContent = 'No teachers found';
+                noResults.classList.remove('d-none');
+            } else {
+                resultsCount.textContent = `Showing ${visibleCount} teacher${visibleCount > 1 ? 's' : ''}`;
+                noResults.classList.add('d-none');
+            }
+            
+            // Show notification for manual search button clicks
+            if (event && event.type === 'click') {
+                setTimeout(() => {
+                    if (visibleCount === 0) {
+                        notificationManager.show('No teachers found matching your criteria.', 'warning');
+                    } else {
+                        notificationManager.show(`Found ${visibleCount} teacher${visibleCount > 1 ? 's' : ''}.`, 'success');
+                    }
+                }, 300);
+            }
+        }
+
+        // Clear search function
+        function clearSearch() {
+            document.getElementById('teacherSearch').value = '';
+            document.getElementById('subjectFilter').value = 'All Subjects';
+            
+            // Show all teacher cards
+            const teacherCards = document.querySelectorAll('.teacher-card');
+            teacherCards.forEach(card => {
+                card.style.display = 'block';
+            });
+            
+            // Hide no results message and clear button
+            document.getElementById('noResults').classList.add('d-none');
+            document.getElementById('clearSearchBtn').classList.add('d-none');
+            document.getElementById('resultsCount').textContent = 'Showing 6 teachers';
+            
+            notificationManager.show('Showing all teachers.', 'info');
+        }
+
+        // Filter Appointments function - GLOBAL SCOPE
+        function filterAppointments() {
+            console.log('filterAppointments called');
+            
+            try {
+                const filterSelect = document.getElementById('appointmentFilter');
+                const appointmentCards = document.querySelectorAll('#appointments-section .appointment-card');
+                const appointmentCount = document.getElementById('appointmentCount');
+                
+                if (!filterSelect || !appointmentCards.length) {
+                    console.error('Filter elements not found');
+                    return;
+                }
+                
+                const selectedFilter = filterSelect.value;
+                let visibleCount = 0;
+                
+                console.log('Filtering by:', selectedFilter);
+                
+                appointmentCards.forEach(card => {
+                    const cardStatus = card.getAttribute('data-status');
+                    
+                    if (selectedFilter === 'all' || cardStatus === selectedFilter) {
+                        card.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Update count display
+                if (appointmentCount) {
+                    const statusText = selectedFilter === 'all' ? 'appointments' : selectedFilter + ' appointments';
+                    appointmentCount.textContent = `Showing ${visibleCount} ${statusText}`;
+                }
+                
+                // Show notification
+                if (typeof notificationManager !== 'undefined') {
+                    const filterText = selectedFilter === 'all' ? 'all appointments' : selectedFilter + ' appointments';
+                    notificationManager.show(`Showing ${filterText}.`, 'info');
+                }
+                
+                console.log(`Filtered ${visibleCount} appointments for status: ${selectedFilter}`);
+                
+            } catch (error) {
+                console.error('Error in filterAppointments:', error);
+                if (typeof notificationManager !== 'undefined') {
+                    notificationManager.show('Error filtering appointments. Please try again.', 'danger');
+                }
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide deleted appointments on page load
+            hideDeletedAppointments();
+            
+            document.getElementById('resultsCount').textContent = 'Showing 6 teachers';
+            
+            // Add real-time search functionality
+            const searchInput = document.getElementById('teacherSearch');
+            const subjectSelect = document.getElementById('subjectFilter');
+            
+            // Real-time search as user types
+            searchInput.addEventListener('input', function() {
+                searchTeachers();
+            });
+            
+            // Real-time filter as user selects
+            subjectSelect.addEventListener('change', function() {
+                searchTeachers();
+            });
+            
+            // Test that functions are available globally
+            console.log('Functions available:', {
+                bookAppointment: typeof bookAppointment,
+                viewTeacher: typeof viewTeacher,
+                bootstrap: typeof bootstrap
+            });
+            
+            console.log('Dashboard initialized successfully');
+        });
+
+        // Hide deleted appointments on page load
+        function hideDeletedAppointments() {
+            const deletedAppointments = getDeletedAppointments();
+            console.log('Deleted appointments on load:', deletedAppointments);
+            
+            deletedAppointments.forEach(teacherName => {
+                removeAppointmentFromUIImmediate(teacherName);
+            });
+            
+            // Update dashboard stats if needed
+            if (deletedAppointments.length > 0) {
+                updateDashboardStatsAfterMultipleCancellations(deletedAppointments.length);
+            }
+        }
+
+        // Get deleted appointments from localStorage
+        function getDeletedAppointments() {
+            const deleted = localStorage.getItem('deletedAppointments');
+            return deleted ? JSON.parse(deleted) : [];
+        }
+
+        // Save deleted appointment to localStorage
+        function saveDeletedAppointment(teacherName) {
+            const deletedAppointments = getDeletedAppointments();
+            if (!deletedAppointments.includes(teacherName)) {
+                deletedAppointments.push(teacherName);
+                localStorage.setItem('deletedAppointments', JSON.stringify(deletedAppointments));
+                console.log('Saved deleted appointment:', teacherName);
+            }
+        }
+
+        // Remove appointment immediately without animation (for page load)
+        function removeAppointmentFromUIImmediate(teacherName) {
+            console.log('Removing appointment immediately for:', teacherName);
+            
+            // Find and remove appointment card in appointments section using data attribute
+            const appointmentCards = document.querySelectorAll('.appointment-card[data-teacher="' + teacherName + '"]');
+            appointmentCards.forEach(card => {
+                card.remove();
+            });
+            
+            // Also remove from recent appointments table using data attribute
+            const tableRows = document.querySelectorAll('#recentAppointmentsTable tr[data-teacher="' + teacherName + '"]');
+            tableRows.forEach(row => {
+                row.remove();
+            });
+            
+            // Fallback: remove by text content if data attributes don't work
+            const allAppointmentCards = document.querySelectorAll('.appointment-card');
+            allAppointmentCards.forEach(card => {
+                const teacherText = card.textContent;
+                if (teacherText.includes(teacherName)) {
+                    card.remove();
+                }
+            });
+            
+            const allTableRows = document.querySelectorAll('#recentAppointmentsTable tr');
+            allTableRows.forEach(row => {
+                const rowText = row.textContent;
+                if (rowText.includes(teacherName)) {
+                    row.remove();
+                }
+            });
+        }
+
+        // Update stats after multiple cancellations
+        function updateDashboardStatsAfterMultipleCancellations(count) {
+            const stats = document.querySelectorAll('.stat-card h3');
+            if (stats.length >= 3) {
+                const currentPending = parseInt(stats[2].textContent);
+                const newPending = Math.max(0, currentPending - count);
+                stats[2].textContent = newPending;
+                
+                if (newPending === 0) {
+                    stats[2].className = 'text-success';
+                }
+            }
+        }
+
+        // Test function to verify button functionality
+        function testFunction() {
+            console.log('Test function called successfully!');
+            notificationManager.show('Test function works! Now testing book and view functions...', 'success');
+            
+            // Test bookAppointment
+            setTimeout(() => {
+                console.log('Testing bookAppointment...');
+                bookAppointment('Test Teacher', 'Test Subject');
+            }, 1000);
+        }
+
+        // Update Dashboard Stats
+        function updateDashboardStats() {
+            const stats = document.querySelectorAll('.stat-card h3');
+            if (stats.length >= 4) {
+                // Increment pending appointments
+                const currentPending = parseInt(stats[2].textContent);
+                stats[2].textContent = currentPending + 1;
+                stats[2].classList.add('text-warning');
+                
+                notificationManager.show('Dashboard updated with your new appointment request.', 'info');
+            }
+        }
+
+        // Make table buttons functional
+        function viewAppointment(teacherName) {
+            notificationManager.show(`Loading appointment details with ${teacherName}...`, 'info');
+            
+            // Sample appointment data based on teacher
+            const appointmentData = {
+                'Dr. Wilson': {
+                    subject: 'Chemistry',
+                    date: 'Dec 20, 2024 - 3:30 PM',
+                    status: 'approved',
+                    location: 'Room 203',
+                    link: 'https://meet.school.edu/chemistry-session',
+                    notes: 'Bring your chemistry textbook and lab notebook. We will review organic compounds.'
+                },
+                'Dr. Smith': {
+                    subject: 'Mathematics',
+                    date: 'Dec 15, 2024 - 2:00 PM',
+                    status: 'approved',
+                    location: 'Room 101',
+                    link: 'https://meet.school.edu/math-session',
+                    notes: 'Please complete exercises 1-10 before our session. Bring calculator.'
+                },
+                'Prof. Johnson': {
+                    subject: 'Physics',
+                    date: 'Dec 18, 2024 - 10:00 AM',
+                    status: 'pending',
+                    location: 'Physics Lab',
+                    link: 'https://meet.school.edu/physics-lab',
+                    notes: 'Prepare questions about quantum mechanics. Lab equipment will be provided.'
+                }
+            };
+            
+            const appt = appointmentData[teacherName] || {
+                subject: 'General',
+                date: 'TBD',
+                status: 'pending',
+                location: 'TBD',
+                link: '#',
+                notes: 'Appointment details will be updated soon.'
+            };
+            
+            // Update modal content
+            document.getElementById('apptTeacherName').textContent = teacherName;
+            document.getElementById('apptSubject').textContent = appt.subject;
+            document.getElementById('apptDateTime').textContent = appt.date;
+            document.getElementById('apptLocation').textContent = appt.location;
+            document.getElementById('apptNotes').textContent = appt.notes;
+            document.getElementById('apptMeetingLink').href = appt.link;
+            
+            // Update status with proper class
+            const statusElement = document.getElementById('apptStatus');
+            statusElement.textContent = appt.status.charAt(0).toUpperCase() + appt.status.slice(1);
+            statusElement.className = `appointment-status ${appt.status}`;
+            
+            // Show modal
+            setTimeout(() => {
+                const modal = new bootstrap.Modal(document.getElementById('appointmentModal'));
+                modal.show();
+            }, 500);
+        }
+
+        // Book teacher from profile modal
+        // Reschedule appointment
+        function rescheduleAppointment() {
+            const teacherName = document.getElementById('apptTeacherName').textContent;
+            notificationManager.show(`Rescheduling appointment with ${teacherName}...`, 'info');
+            
+            // Close appointment modal
+            const appointmentModal = bootstrap.Modal.getInstance(document.getElementById('appointmentModal'));
+            appointmentModal.hide();
+            
+            setTimeout(() => {
+                notificationManager.show('Please contact your teacher to reschedule the appointment.', 'warning');
+            }, 500);
+        }
+
+        // Enhanced cancel appointment
+        function cancelAppointment(teacherName = null) {
+            console.log('cancelAppointment called with:', teacherName);
+            
+            try {
+                // Get teacher name from parameter or from modal
+                let targetTeacher = teacherName;
+                if (!targetTeacher) {
+                    const teacherElement = document.getElementById('apptTeacherName');
+                    if (teacherElement) {
+                        targetTeacher = teacherElement.textContent;
+                    }
+                }
+                
+                if (!targetTeacher) {
+                    notificationManager.show('Unable to identify the appointment to cancel.', 'warning');
+                    return;
+                }
+                
+                // Set confirmation message
+                const confirmMessage = document.getElementById('confirmationMessage');
+                if (confirmMessage) {
+                    confirmMessage.textContent = `Are you sure you want to cancel your appointment with ${targetTeacher}?`;
+                }
+                
+                // Set the action to execute when confirmed
+                window.pendingAction = 'cancelAppointment';
+                window.pendingData = { teacherName: targetTeacher };
+                
+                // Show confirmation modal
+                const confirmModal = document.getElementById('confirmationModal');
+                if (confirmModal && typeof bootstrap !== 'undefined') {
+                    const modal = new bootstrap.Modal(confirmModal);
+                    modal.show();
+                } else {
+                    notificationManager.show('Unable to show confirmation dialog. Please try again.', 'danger');
+                }
+                
+            } catch (error) {
+                console.error('Error in cancelAppointment:', error);
+                notificationManager.show('Error cancelling appointment. Please try again.', 'danger');
+            }
+        }
+
+        // Execute confirmed action
+        function executeConfirmedAction() {
+            console.log('executeConfirmedAction called');
+            
+            try {
+                if (window.pendingAction === 'cancelAppointment' && window.pendingData) {
+                    const { teacherName } = window.pendingData;
+                    
+                    // Save to localStorage to persist deletion
+                    saveDeletedAppointment(teacherName);
+                    
+                    // Close confirmation modal
+                    const confirmModal = bootstrap.Modal.getInstance(document.getElementById('confirmationModal'));
+                    if (confirmModal) {
+                        confirmModal.hide();
+                    }
+                    
+                    // Close appointment modal
+                    const appointmentModal = bootstrap.Modal.getInstance(document.getElementById('appointmentModal'));
+                    if (appointmentModal) {
+                        appointmentModal.hide();
+                    }
+                    
+                    // Remove appointment from UI
+                    removeAppointmentFromUI(teacherName);
+                    
+                    // Show success notification
+                    setTimeout(() => {
+                        notificationManager.show(`Appointment with ${teacherName} has been cancelled successfully.`, 'success');
+                    }, 300);
+                    
+                    // Update dashboard stats
+                    setTimeout(() => {
+                        updateDashboardStatsAfterCancellation();
+                    }, 500);
+                    
+                    // Clear pending action
+                    window.pendingAction = null;
+                    window.pendingData = null;
+                }
+            } catch (error) {
+                console.error('Error in executeConfirmedAction:', error);
+                notificationManager.show('Error processing cancellation. Please try again.', 'danger');
+            }
+        }
+
+        // Remove appointment from UI
+        function removeAppointmentFromUI(teacherName) {
+            console.log('Removing appointment for:', teacherName);
+            
+            // Find and remove appointment card in appointments section using data attribute
+            const appointmentCards = document.querySelectorAll('.appointment-card[data-teacher="' + teacherName + '"]');
+            appointmentCards.forEach(card => {
+                // Add fade out animation
+                card.style.transition = 'opacity 0.3s ease-out, transform 0.3s ease-out';
+                card.style.opacity = '0';
+                card.style.transform = 'translateX(-20px)';
+                
+                // Remove after animation
+                setTimeout(() => {
+                    card.remove();
+                    
+                    // Check if no appointments left
+                    const remainingCards = document.querySelectorAll('.appointment-card');
+                    if (remainingCards.length === 0) {
+                        showNoAppointmentsMessage();
+                    }
+                }, 300);
+            });
+            
+            // Also remove from recent appointments table using data attribute
+            const tableRows = document.querySelectorAll('#recentAppointmentsTable tr[data-teacher="' + teacherName + '"]');
+            tableRows.forEach(row => {
+                row.style.transition = 'opacity 0.3s ease-out';
+                row.style.opacity = '0';
+                setTimeout(() => {
+                    row.remove();
+                }, 300);
+            });
+            
+            // Fallback: remove by button onclick if data attributes don't work
+            const allAppointmentCards = document.querySelectorAll('.appointment-card');
+            allAppointmentCards.forEach(card => {
+                const teacherButtons = card.querySelectorAll('button[onclick*="' + teacherName + '"]');
+                if (teacherButtons.length > 0) {
+                    card.style.transition = 'opacity 0.3s ease-out, transform 0.3s ease-out';
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateX(-20px)';
+                    
+                    setTimeout(() => {
+                        card.remove();
+                    }, 300);
+                }
+            });
+        }
+
+        // Update dashboard stats after cancellation
+        function updateDashboardStatsAfterCancellation() {
+            const stats = document.querySelectorAll('.stat-card h3');
+            if (stats.length >= 3) {
+                // Decrease pending appointments
+                const currentPending = parseInt(stats[2].textContent);
+                if (currentPending > 0) {
+                    stats[2].textContent = currentPending - 1;
+                }
+                
+                // If no pending appointments, change color
+                if (stats[2].textContent === '0') {
+                    stats[2].className = 'text-success';
+                }
+            }
+        }
+
+        // Show no appointments message
+        function showNoAppointmentsMessage() {
+            const appointmentsSection = document.querySelector('#appointments-section .dashboard-card');
+            if (appointmentsSection) {
+                const noAppointmentsHTML = `
+                    <div class="text-center py-5" id="noAppointmentsMessage">
+                        <i class="fas fa-calendar-times text-muted" style="font-size: 3rem;"></i>
+                        <h5 class="mt-3 text-muted">No Appointments</h5>
+                        <p class="text-muted">You don't have any appointments yet.</p>
+                        <button class="btn btn-primary" onclick="showSection('teachers')">
+                            <i class="fas fa-plus me-2"></i>Book Your First Appointment
+                        </button>
+                    </div>
+                `;
+                
+                // Find the last appointment card container and add message after it
+                const lastElement = appointmentsSection.querySelector('.appointment-card') || 
+                                   appointmentsSection.querySelector('.row:last-child');
+                if (lastElement && lastElement.parentNode) {
+                    lastElement.insertAdjacentHTML('afterend', noAppointmentsHTML);
+                }
+            }
+        }
+
+        function messageTeacher(teacherName) {
+            console.log('messageTeacher called for:', teacherName);
+            
+            try {
+                // Fill modal with teacher name
+                const teacherNameInput = document.getElementById('messageTeacherName');
+                if (teacherNameInput) {
+                    teacherNameInput.value = teacherName;
+                }
+                
+                // Clear previous message content
+                document.getElementById('messageSubject').value = '';
+                document.getElementById('messageText').value = '';
+                
+                // Show modal
+                const modalElement = document.getElementById('messageModal');
+                if (modalElement && typeof bootstrap !== 'undefined') {
+                    const modal = new bootstrap.Modal(modalElement);
+                    modal.show();
+                } else {
+                    if (typeof notificationManager !== 'undefined') {
+                        notificationManager.show('Unable to open message form. Please try again.', 'danger');
+                    }
+                }
+            } catch (error) {
+                console.error('Error in messageTeacher:', error);
+                if (typeof notificationManager !== 'undefined') {
+                    notificationManager.show('Error opening message form. Please try again.', 'danger');
+                }
+            }
+        }
+
+        function sendMessage() {
+            console.log('sendMessage called');
+            
+            try {
+                const teacherName = document.getElementById('messageTeacherName').value;
+                const subject = document.getElementById('messageSubject').value;
+                const message = document.getElementById('messageText').value;
+                
+                // Validate form
+                if (!subject.trim()) {
+                    notificationManager.show('Please enter a subject.', 'warning');
+                    return;
+                }
+                
+                if (!message.trim()) {
+                    notificationManager.show('Please enter a message.', 'warning');
+                    return;
+                }
+                
+                // Close modal
+                const modalElement = document.getElementById('messageModal');
+                if (modalElement && typeof bootstrap !== 'undefined') {
+                    const modal = bootstrap.Modal.getInstance(modalElement);
+                    if (modal) {
+                        modal.hide();
+                    }
+                }
+                
+                // Show success notification
+                notificationManager.show(`Message sent to ${teacherName} successfully!`, 'success');
+                
+                console.log('Message sent:', { teacherName, subject, message });
+                
+            } catch (error) {
+                console.error('Error in sendMessage:', error);
+                notificationManager.show('Error sending message. Please try again.', 'danger');
+            }
+        }
+
+        // Save Profile function
+        function saveProfile(event) {
+            event.preventDefault();
+            
+            notificationManager.show('Saving profile changes...', 'info');
+            
+            setTimeout(() => {
+                notificationManager.show('Profile updated successfully!', 'success');
+            }, 1500);
+        }
+
+        // Welcome notification
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                notificationManager.show('Welcome to your Student Dashboard!', 'success');
+            }, 1000);
+            
+            // Add real-time search functionality
+            const searchInput = document.getElementById('teacherSearch');
+            const subjectSelect = document.getElementById('subjectFilter');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    if (this.value.length >= 2 || this.value.length === 0) {
+                        searchTeachers();
+                    }
+                });
+            }
+            
+            if (subjectSelect) {
+                subjectSelect.addEventListener('change', function() {
+                    searchTeachers();
+                });
+            }
+        });
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInFromRight {
+                0% {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                100% {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOutToRight {
+                0% {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Final debugging: Check all functions are available
+        console.log('Final function check:', {
+            submitBooking: typeof submitBooking,
+            bookAppointment: typeof bookAppointment,
+            viewTeacher: typeof viewTeacher,
+            bookTeacherFromProfile: typeof bookTeacherFromProfile,
+            showBookAppointmentModal: typeof showBookAppointmentModal
+        });
+        
+        // Ensure functions are available globally
+        window.submitBooking = submitBooking;
+        window.bookAppointment = bookAppointment;
+        window.viewTeacher = viewTeacher;
+        window.bookTeacherFromProfile = bookTeacherFromProfile;
+        window.showBookAppointmentModal = showBookAppointmentModal;
+        window.viewAppointment = viewAppointment;
+        window.cancelAppointment = cancelAppointment;
+        window.executeConfirmedAction = executeConfirmedAction;
+        window.rescheduleAppointment = rescheduleAppointment;
+        window.messageTeacher = messageTeacher;
+        window.sendMessage = sendMessage;
+        window.removeAppointmentFromUI = removeAppointmentFromUI;
+        window.updateDashboardStatsAfterCancellation = updateDashboardStatsAfterCancellation;
+        window.showNoAppointmentsMessage = showNoAppointmentsMessage;
+        window.hideDeletedAppointments = hideDeletedAppointments;
+        window.getDeletedAppointments = getDeletedAppointments;
+        window.saveDeletedAppointment = saveDeletedAppointment;
+        window.removeAppointmentFromUIImmediate = removeAppointmentFromUIImmediate;
+        window.addNewAppointmentToUI = addNewAppointmentToUI;
+        
+        console.log('Functions assigned to window object');
+    // Move saveProfile script to end for guaranteed execution
+        const saveProfileScript = document.createElement('script');
+        saveProfileScript.textContent = `
+            ${saveProfile.toString()}
+            document.addEventListener('DOMContentLoaded', function() {
+                const form = document.getElementById('profileForm');
+                if (form) {
+                    form.addEventListener('submit', saveProfile);
+                }
+            });
+        `;
+        document.body.appendChild(saveProfileScript);
+function saveProfile(event) {
+    event.preventDefault();
+    console.log('saveProfile called');
+    document.body.insertAdjacentHTML('beforeend', '<div style="position:fixed;top:10px;right:10px;z-index:99999;background:#ff0;color:#000;padding:10px;border-radius:5px;font-weight:bold;">saveProfile called</div>');
+    const fullName = document.getElementById('profileFullName')?.value || '';
+    const email = document.getElementById('profileEmail')?.value || '';
+    const phone = document.getElementById('profilePhone')?.value || '';
+    const grade = document.getElementById('profileGrade')?.value || '';
+    let firstName = '';
+    let lastName = '';
+    if (fullName.includes(' ')) {
+        firstName = fullName.split(' ')[0];
+        lastName = fullName.split(' ').slice(1).join(' ');
+    } else {
+        firstName = fullName;
+    }
+    const profileData = {
+        firstName,
+        lastName,
+        email,
+        phone,
+        grade
+    };
+    console.log('Profile data to send:', profileData);
+    if (window.AuthModule && typeof window.AuthModule.updateProfile === 'function') {
+        window.AuthModule.updateProfile(profileData).then(result => {
+            console.log('Profile update result:', result);
+            if (result.success) {
+                alert('💾 Profile saved successfully!');
+            } else {
+                alert('❌ Failed to save profile: ' + result.message);
+            }
+        }).catch(err => {
+            console.error('Profile update error:', err);
+            alert('❌ Error saving profile: ' + err);
+        });
+    } else {
+        alert('❌ AuthModule not loaded!');
+    }
+}
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('profileForm');
+    if (form) {
+        form.addEventListener('submit', saveProfile);
+    }
+});
+</script>

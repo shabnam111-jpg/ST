@@ -8,10 +8,14 @@ const urlsToCache = [
   '/contact.html',
   '/login.html',
   '/css/styles.css',
+  '/css/bootstrap.min.css',
   '/js/app.js',
   '/js/animations.js',
   '/js/notifications.js',
-  // Add other static assets as needed
+  '/js/bootstrap.bundle.min.js',
+  '/assets/images/students-teachers.svg',
+  '/assets/images/mobile-app.svg',
+  '/favicon.svg'
 ];
 
 // Install event - cache resources
@@ -21,7 +25,15 @@ self.addEventListener('install', function(event) {
     caches.open(CACHE_NAME)
       .then(function(cache) {
         console.log('Service Worker: Caching files');
-        return cache.addAll(urlsToCache);
+        // Cache files individually to handle missing files gracefully
+        return Promise.allSettled(
+          urlsToCache.map(url => 
+            cache.add(url).catch(error => {
+              console.warn('Service Worker: Failed to cache', url, error);
+              return null;
+            })
+          )
+        );
       })
       .catch(function(error) {
         console.log('Service Worker: Cache failed', error);
@@ -124,8 +136,8 @@ self.addEventListener('push', function(event) {
   
   const options = {
     body: event.data ? event.data.text() : 'Default notification message',
-    icon: '/icon-192x192.png',
-    badge: '/badge-72x72.png',
+    icon: '/favicon.svg',
+    badge: '/favicon.svg',
     vibrate: [100, 50, 100],
     data: {
       dateOfArrival: Date.now(),
@@ -135,12 +147,12 @@ self.addEventListener('push', function(event) {
       {
         action: 'explore',
         title: 'View Details',
-        icon: '/icon-128x128.png'
+        icon: '/favicon.svg'
       },
       {
         action: 'close',
         title: 'Close',
-        icon: '/icon-128x128.png'
+        icon: '/favicon.svg'
       }
     ]
   };

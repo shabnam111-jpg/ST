@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>404 Test Page</title>
+</head>
+<body>
+    <h1>Testing 404 Issues</h1>
+    <p>If you see this page, the server is working.</p>
+    
+    <script>
+        // Test loading some resources
+        console.log('Testing resource loading...');
+        
+        // Test CSS
+        fetch('/css/styles.css')
+            .then(response => {
+                console.log('CSS Response:', response.status);
+                if (!response.ok) {
+                    console.error('CSS Failed:', response.status, response.statusText);
+                }
+            })
+            .catch(err => console.error('CSS Error:', err));
+            
+        // Test JS
+        fetch('/js/app.js')
+            .then(response => {
+                console.log('JS Response:', response.status);
+                if (!response.ok) {
+                    console.error('JS Failed:', response.status, response.statusText);
+                }
+            })
+            .catch(err => console.error('JS Error:', err));
+            
+        // Test Images
+        fetch('/assets/images/students-teachers.svg')
+            .then(response => {
+                console.log('Image Response:', response.status);
+                if (!response.ok) {
+                    console.error('Image Failed:', response.status, response.statusText);
+                }
+            })
+            .catch(err => console.error('Image Error:', err));
+    </script>
+</body>
+</html>
